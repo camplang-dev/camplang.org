@@ -3305,14 +3305,28 @@
           "id": "class:Ext::AnsiTerm::Terminal/field:stdout",
           "name": "stdout",
           "symbol": "ExtAnsiTermTerminal_stdout",
-          "type": "TerminalStdout?",
+          "type": "TerminalStdout",
+          "static": true
+        },
+        {
+          "id": "class:Ext::AnsiTerm::Terminal/field:stdoutReady",
+          "name": "stdoutReady",
+          "symbol": "ExtAnsiTermTerminal_stdoutReady",
+          "type": "bool",
           "static": true
         },
         {
           "id": "class:Ext::AnsiTerm::Terminal/field:stderr",
           "name": "stderr",
           "symbol": "ExtAnsiTermTerminal_stderr",
-          "type": "TerminalStderr?",
+          "type": "TerminalStderr",
+          "static": true
+        },
+        {
+          "id": "class:Ext::AnsiTerm::Terminal/field:stderrReady",
+          "name": "stderrReady",
+          "symbol": "ExtAnsiTermTerminal_stderrReady",
+          "type": "bool",
           "static": true
         }
       ],

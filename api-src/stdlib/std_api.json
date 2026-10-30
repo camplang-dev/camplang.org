@@ -192,7 +192,7 @@
         {
           "id": "function:Std::clear/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -231,7 +231,7 @@
         {
           "id": "function:Std::copyArray/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -276,7 +276,7 @@
         {
           "id": "function:Std::copyTo/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -326,7 +326,7 @@
         {
           "id": "function:Std::copyFrom/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -376,7 +376,7 @@
         {
           "id": "function:Std::resize/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -432,7 +432,7 @@
         {
           "id": "function:Std::reverse/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -471,7 +471,7 @@
         {
           "id": "function:Std::sort/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -483,7 +483,7 @@
         {
           "id": "function:Std::sort/parameter:compare",
           "name": "compare",
-          "type": "delegate int(in T left, in T right)",
+          "type": "delegate int(in T left, in T right, sizeof(T))",
           "metadata": [
             {
               "name": "summary",
@@ -521,7 +521,7 @@
         {
           "id": "function:Std::binarySearch/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -545,7 +545,7 @@
         {
           "id": "function:Std::binarySearch/parameter:compare",
           "name": "compare",
-          "type": "delegate int(in T left, in T right)",
+          "type": "delegate int(in T left, in T right, sizeof(T))",
           "metadata": [
             {
               "name": "summary",
@@ -593,7 +593,7 @@
         {
           "id": "function:Std::findIndex/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -617,7 +617,7 @@
         {
           "id": "function:Std::findIndex/parameter:equals",
           "name": "equals",
-          "type": "delegate bool(in T left, in T right)",
+          "type": "delegate bool(in T left, in T right, sizeof(T))",
           "metadata": [
             {
               "name": "summary",
@@ -665,7 +665,7 @@
         {
           "id": "function:Std::findLastIndex/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -689,7 +689,7 @@
         {
           "id": "function:Std::findLastIndex/parameter:equals",
           "name": "equals",
-          "type": "delegate bool(in T left, in T right)",
+          "type": "delegate bool(in T left, in T right, sizeof(T))",
           "metadata": [
             {
               "name": "summary",
@@ -4568,19 +4568,19 @@
         {
           "id": "struct:Std::HashPolicy/type-parameter:K",
           "name": "K",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "fields": [
         {
           "id": "struct:Std::HashPolicy/field:hash",
           "name": "hash",
-          "type": "fn nuint(in K key)"
+          "type": "fn nuint(in K key, sizeof(K))"
         },
         {
           "id": "struct:Std::HashPolicy/field:equals",
           "name": "equals",
-          "type": "fn bool(in K left, in K right)"
+          "type": "fn bool(in K left, in K right, sizeof(K))"
         }
       ],
       "metadata": [
@@ -5606,7 +5606,7 @@
         {
           "id": "function:Std::hashcodePointer/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -5639,7 +5639,7 @@
         {
           "id": "function:Std::hashEqualsPointer/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "parameters": [
@@ -5678,7 +5678,7 @@
         {
           "id": "function:Std::pointerHashPolicy/type-parameter:T",
           "name": "T",
-          "constraint": "any"
+          "constraint": "void"
         }
       ],
       "metadata": [
@@ -5856,12 +5856,12 @@
         {
           "id": "class:Std::HashMap/type-parameter:K",
           "name": "K",
-          "constraint": "copyable"
+          "constraint": "void"
         },
         {
           "id": "class:Std::HashMap/type-parameter:V",
           "name": "V",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "fields": [
@@ -5943,7 +5943,7 @@
             {
               "id": "class:Std::HashMap/function:HashMap/parameter:policy",
               "name": "policy",
-              "type": "HashPolicy\u003CK\u003E"
+              "type": "unscoped HashPolicy\u003CK\u003E"
             },
             {
               "id": "class:Std::HashMap/function:HashMap/parameter:allocator",
@@ -6302,7 +6302,7 @@
         {
           "id": "class:Std::HashSet/type-parameter:K",
           "name": "K",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "fields": [
@@ -6374,7 +6374,7 @@
             {
               "id": "class:Std::HashSet/function:HashSet/parameter:policy",
               "name": "policy",
-              "type": "HashPolicy\u003CK\u003E"
+              "type": "unscoped HashPolicy\u003CK\u003E"
             },
             {
               "id": "class:Std::HashSet/function:HashSet/parameter:allocator",
@@ -6638,7 +6638,7 @@
         {
           "id": "class:Std::List/type-parameter:T",
           "name": "T",
-          "constraint": "copyable"
+          "constraint": "void"
         }
       ],
       "fields": [
@@ -6852,6 +6852,76 @@
             {
               "name": "summary",
               "content": "Returns the item at an index."
+            }
+          ]
+        },
+        {
+          "id": "class:Std::List/function:tryGetItem",
+          "name": "tryGetItem",
+          "symbol": "StdList_tryGetItem",
+          "visibility": "public",
+          "returnType": "bool",
+          "parameters": [
+            {
+              "id": "class:Std::List/function:tryGetItem/parameter:index",
+              "name": "index",
+              "type": "int",
+              "metadata": [
+                {
+                  "name": "summary",
+                  "content": "The index of the item to read."
+                }
+              ]
+            },
+            {
+              "id": "class:Std::List/function:tryGetItem/parameter:result",
+              "name": "result",
+              "modifier": "out",
+              "type": "T",
+              "metadata": [
+                {
+                  "name": "summary",
+                  "content": "The item, or \u0060default\u0060 when the index is negative or \u0060\u003E= this.length\u0060."
+                }
+              ]
+            }
+          ],
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Reports whether the index is in range and writes the item to \u0060result\u0060. An item that is itself unspecified (a \u0060List\u003Cint?\u003E\u0060 entry) still counts as present."
+            }
+          ]
+        },
+        {
+          "id": "class:Std::List/function:take",
+          "name": "take",
+          "symbol": "StdList_take",
+          "visibility": "public",
+          "returnType": "T[]",
+          "parameters": [
+            {
+              "id": "class:Std::List/function:take/parameter:startAt",
+              "name": "startAt",
+              "type": "nuint",
+              "defaultValue": "0",
+              "metadata": [
+                {
+                  "name": "range"
+                }
+              ]
+            },
+            {
+              "id": "class:Std::List/function:take/parameter:count",
+              "name": "count",
+              "type": "nuint",
+              "defaultValue": "^0"
+            }
+          ],
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a borrowed view of a range of items."
             }
           ]
         },
@@ -7111,7 +7181,7 @@
             {
               "id": "class:Std::List/function:findIndex/parameter:equals",
               "name": "equals",
-              "type": "delegate bool(in T left, in T right)"
+              "type": "delegate bool(in T left, in T right, sizeof(T))"
             },
             {
               "id": "class:Std::List/function:findIndex/parameter:startAt",
@@ -7154,7 +7224,7 @@
             {
               "id": "class:Std::List/function:findLastIndex/parameter:equals",
               "name": "equals",
-              "type": "delegate bool(in T left, in T right)"
+              "type": "delegate bool(in T left, in T right, sizeof(T))"
             },
             {
               "id": "class:Std::List/function:findLastIndex/parameter:startAt",
@@ -7197,7 +7267,7 @@
             {
               "id": "class:Std::List/function:binarySearch/parameter:comparer",
               "name": "comparer",
-              "type": "delegate int(in T left, in T right)"
+              "type": "delegate int(in T left, in T right, sizeof(T))"
             },
             {
               "id": "class:Std::List/function:binarySearch/parameter:startAt",
@@ -7234,7 +7304,7 @@
             {
               "id": "class:Std::List/function:sort/parameter:comparer",
               "name": "comparer",
-              "type": "delegate int(in T left, in T right)"
+              "type": "delegate int(in T left, in T right, sizeof(T))"
             }
           ],
           "metadata": [

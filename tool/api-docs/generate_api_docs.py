@@ -1358,7 +1358,7 @@ def type_parameters_plain(parameters: list[dict[str, Any]], include_constraints:
     values: list[str] = []
     for parameter in parameters:
         value = parameter.get("name") or "?"
-        if include_constraints and parameter.get("constraint"):
+        if include_constraints and parameter.get("constraint") and parameter["constraint"] != "void":
             value += ": " + str(parameter["constraint"])
         values.append(value)
     return "<" + ", ".join(values) + ">"
