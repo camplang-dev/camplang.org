@@ -1,9 +1,9 @@
 {
   "format": "camp.metadata",
-  "version": 1,
+  "version": 2,
   "module": {
-    "name": "Ext::Json",
-    "namespace": "Ext::Json"
+    "name": "Ext",
+    "namespace": "Ext"
   },
   "view": {
     "visibility": "public",
@@ -12,66 +12,66 @@
   },
   "declarations": [
     {
-      "id": "enum:Ext::Json::JsonType",
+      "id": "enum:Ext::JsonType",
       "kind": "enum",
       "name": "JsonType",
-      "symbol": "ExtJsonJsonType",
+      "symbol": "ExtJsonType",
       "visibility": "public",
       "underlyingType": "uint",
       "values": [
         {
-          "id": "enum:Ext::Json::JsonType/value:NONE",
+          "id": "enum:Ext::JsonType/value:NONE",
           "name": "NONE",
-          "symbol": "ExtJsonJsonType_NONE",
+          "symbol": "ExtJsonType_NONE",
           "type": "JsonType",
           "value": 0
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:NULL",
+          "id": "enum:Ext::JsonType/value:NULL",
           "name": "NULL",
-          "symbol": "ExtJsonJsonType_NULL",
+          "symbol": "ExtJsonType_NULL",
           "type": "JsonType",
           "value": 1
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:BOOL",
+          "id": "enum:Ext::JsonType/value:BOOL",
           "name": "BOOL",
-          "symbol": "ExtJsonJsonType_BOOL",
+          "symbol": "ExtJsonType_BOOL",
           "type": "JsonType",
           "value": 2
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:NUMBER",
+          "id": "enum:Ext::JsonType/value:NUMBER",
           "name": "NUMBER",
-          "symbol": "ExtJsonJsonType_NUMBER",
+          "symbol": "ExtJsonType_NUMBER",
           "type": "JsonType",
           "value": 3
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:STRING",
+          "id": "enum:Ext::JsonType/value:STRING",
           "name": "STRING",
-          "symbol": "ExtJsonJsonType_STRING",
+          "symbol": "ExtJsonType_STRING",
           "type": "JsonType",
           "value": 4
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:ARRAY",
+          "id": "enum:Ext::JsonType/value:ARRAY",
           "name": "ARRAY",
-          "symbol": "ExtJsonJsonType_ARRAY",
+          "symbol": "ExtJsonType_ARRAY",
           "type": "JsonType",
           "value": 5
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:OBJECT",
+          "id": "enum:Ext::JsonType/value:OBJECT",
           "name": "OBJECT",
-          "symbol": "ExtJsonJsonType_OBJECT",
+          "symbol": "ExtJsonType_OBJECT",
           "type": "JsonType",
           "value": 6
         },
         {
-          "id": "enum:Ext::Json::JsonType/value:ERROR",
+          "id": "enum:Ext::JsonType/value:ERROR",
           "name": "ERROR",
-          "symbol": "ExtJsonJsonType_ERROR",
+          "symbol": "ExtJsonType_ERROR",
           "type": "JsonType",
           "value": 7
         }
@@ -84,59 +84,59 @@
       ]
     },
     {
-      "id": "enum:Ext::Json::JsonFormat",
+      "id": "enum:Ext::JsonFormat",
       "kind": "enum",
       "name": "JsonFormat",
-      "symbol": "ExtJsonJsonFormat",
+      "symbol": "ExtJsonFormat",
       "visibility": "public",
       "underlyingType": "byte",
       "values": [
         {
-          "id": "enum:Ext::Json::JsonFormat/value:COMPACT",
+          "id": "enum:Ext::JsonFormat/value:COMPACT",
           "name": "COMPACT",
-          "symbol": "ExtJsonJsonFormat_COMPACT",
+          "symbol": "ExtJsonFormat_COMPACT",
           "type": "JsonFormat",
           "value": 0
         },
         {
-          "id": "enum:Ext::Json::JsonFormat/value:SPACES_1",
+          "id": "enum:Ext::JsonFormat/value:SPACES_1",
           "name": "SPACES_1",
-          "symbol": "ExtJsonJsonFormat_SPACES_1",
+          "symbol": "ExtJsonFormat_SPACES_1",
           "type": "JsonFormat",
           "value": 1
         },
         {
-          "id": "enum:Ext::Json::JsonFormat/value:SPACES_2",
+          "id": "enum:Ext::JsonFormat/value:SPACES_2",
           "name": "SPACES_2",
-          "symbol": "ExtJsonJsonFormat_SPACES_2",
+          "symbol": "ExtJsonFormat_SPACES_2",
           "type": "JsonFormat",
           "value": 2
         },
         {
-          "id": "enum:Ext::Json::JsonFormat/value:SPACES_3",
+          "id": "enum:Ext::JsonFormat/value:SPACES_3",
           "name": "SPACES_3",
-          "symbol": "ExtJsonJsonFormat_SPACES_3",
+          "symbol": "ExtJsonFormat_SPACES_3",
           "type": "JsonFormat",
           "value": 3
         },
         {
-          "id": "enum:Ext::Json::JsonFormat/value:SPACES_4",
+          "id": "enum:Ext::JsonFormat/value:SPACES_4",
           "name": "SPACES_4",
-          "symbol": "ExtJsonJsonFormat_SPACES_4",
+          "symbol": "ExtJsonFormat_SPACES_4",
           "type": "JsonFormat",
           "value": 4
         },
         {
-          "id": "enum:Ext::Json::JsonFormat/value:TABS",
+          "id": "enum:Ext::JsonFormat/value:TABS",
           "name": "TABS",
-          "symbol": "ExtJsonJsonFormat_TABS",
+          "symbol": "ExtJsonFormat_TABS",
           "type": "JsonFormat",
           "value": 16
         },
         {
-          "id": "enum:Ext::Json::JsonFormat/value:CRLF",
+          "id": "enum:Ext::JsonFormat/value:CRLF",
           "name": "CRLF",
-          "symbol": "ExtJsonJsonFormat_CRLF",
+          "symbol": "ExtJsonFormat_CRLF",
           "type": "JsonFormat",
           "value": 32
         }
@@ -149,23 +149,23 @@
       ]
     },
     {
-      "id": "struct:Ext::Json::JsonView",
+      "id": "struct:Ext::JsonView",
       "kind": "struct",
       "name": "JsonView",
-      "symbol": "ExtJsonJsonView",
+      "symbol": "ExtJsonView",
       "visibility": "public",
       "fields": [
         {
-          "id": "struct:Ext::Json::JsonView/field:range",
+          "id": "struct:Ext::JsonView/field:range",
           "name": "range",
           "type": "const char[]"
         }
       ],
       "functions": [
         {
-          "id": "struct:Ext::Json::JsonView/function:span",
+          "id": "struct:Ext::JsonView/function:span",
           "name": "span",
-          "symbol": "ExtJsonJsonView_span",
+          "symbol": "ExtJsonView_span",
           "visibility": "public",
           "returnType": "const char[]",
           "metadata": [
@@ -176,9 +176,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:getType",
+          "id": "struct:Ext::JsonView/function:getType",
           "name": "getType",
-          "symbol": "ExtJsonJsonView_getType",
+          "symbol": "ExtJsonView_getType",
           "visibility": "public",
           "returnType": "JsonType",
           "propertyName": "Type",
@@ -190,9 +190,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:isNull",
+          "id": "struct:Ext::JsonView/function:isNull",
           "name": "isNull",
-          "symbol": "ExtJsonJsonView_isNull",
+          "symbol": "ExtJsonView_isNull",
           "visibility": "public",
           "returnType": "bool",
           "metadata": [
@@ -203,9 +203,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:isTrue",
+          "id": "struct:Ext::JsonView/function:isTrue",
           "name": "isTrue",
-          "symbol": "ExtJsonJsonView_isTrue",
+          "symbol": "ExtJsonView_isTrue",
           "visibility": "public",
           "returnType": "bool",
           "metadata": [
@@ -216,9 +216,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:isFalse",
+          "id": "struct:Ext::JsonView/function:isFalse",
           "name": "isFalse",
-          "symbol": "ExtJsonJsonView_isFalse",
+          "symbol": "ExtJsonView_isFalse",
           "visibility": "public",
           "returnType": "bool",
           "metadata": [
@@ -229,9 +229,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:asDouble",
+          "id": "struct:Ext::JsonView/function:asDouble",
           "name": "asDouble",
-          "symbol": "ExtJsonJsonView_asDouble",
+          "symbol": "ExtJsonView_asDouble",
           "visibility": "public",
           "returnType": "double",
           "metadata": [
@@ -242,9 +242,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:asBool",
+          "id": "struct:Ext::JsonView/function:asBool",
           "name": "asBool",
-          "symbol": "ExtJsonJsonView_asBool",
+          "symbol": "ExtJsonView_asBool",
           "visibility": "public",
           "returnType": "bool",
           "metadata": [
@@ -255,9 +255,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:asInt",
+          "id": "struct:Ext::JsonView/function:asInt",
           "name": "asInt",
-          "symbol": "ExtJsonJsonView_asInt",
+          "symbol": "ExtJsonView_asInt",
           "visibility": "public",
           "returnType": "int",
           "metadata": [
@@ -268,9 +268,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonView/function:asStringEscaped",
+          "id": "struct:Ext::JsonView/function:asStringEscaped",
           "name": "asStringEscaped",
-          "symbol": "ExtJsonJsonView_asStringEscaped",
+          "symbol": "ExtJsonView_asStringEscaped",
           "visibility": "public",
           "returnType": "const char[]",
           "metadata": [
@@ -289,16 +289,16 @@
       ]
     },
     {
-      "id": "function:Ext::Json::elements",
+      "id": "function:Ext::elements",
       "kind": "function",
       "name": "elements",
-      "symbol": "ExtJsonJsonView_elements",
+      "symbol": "ExtJsonView_elements",
       "visibility": "public",
       "iterator": "struct",
       "returnType": "iter JsonView",
       "parameters": [
         {
-          "id": "function:Ext::Json::elements/parameter:this",
+          "id": "function:Ext::elements/parameter:this",
           "name": "this",
           "type": "JsonView"
         }
@@ -311,16 +311,16 @@
       ]
     },
     {
-      "id": "function:Ext::Json::properties",
+      "id": "function:Ext::properties",
       "kind": "function",
       "name": "properties",
-      "symbol": "ExtJsonJsonView_properties",
+      "symbol": "ExtJsonView_properties",
       "visibility": "public",
       "iterator": "struct",
       "returnType": "iter JsonProperty",
       "parameters": [
         {
-          "id": "function:Ext::Json::properties/parameter:this",
+          "id": "function:Ext::properties/parameter:this",
           "name": "this",
           "type": "JsonView"
         }
@@ -333,23 +333,23 @@
       ]
     },
     {
-      "id": "struct:Ext::Json::JsonProperty",
+      "id": "struct:Ext::JsonProperty",
       "kind": "struct",
       "name": "JsonProperty",
-      "symbol": "ExtJsonJsonProperty",
+      "symbol": "ExtJsonProperty",
       "visibility": "public",
       "fields": [
         {
-          "id": "struct:Ext::Json::JsonProperty/field:range",
+          "id": "struct:Ext::JsonProperty/field:range",
           "name": "range",
           "type": "const char[]"
         }
       ],
       "functions": [
         {
-          "id": "struct:Ext::Json::JsonProperty/function:span",
+          "id": "struct:Ext::JsonProperty/function:span",
           "name": "span",
-          "symbol": "ExtJsonJsonProperty_span",
+          "symbol": "ExtJsonProperty_span",
           "visibility": "public",
           "returnType": "const char[]",
           "metadata": [
@@ -360,9 +360,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonProperty/function:getNameEscaped",
+          "id": "struct:Ext::JsonProperty/function:getNameEscaped",
           "name": "getNameEscaped",
-          "symbol": "ExtJsonJsonProperty_getNameEscaped",
+          "symbol": "ExtJsonProperty_getNameEscaped",
           "visibility": "public",
           "returnType": "const char[]",
           "propertyName": "NameEscaped",
@@ -374,9 +374,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonProperty/function:getValue",
+          "id": "struct:Ext::JsonProperty/function:getValue",
           "name": "getValue",
-          "symbol": "ExtJsonJsonProperty_getValue",
+          "symbol": "ExtJsonProperty_getValue",
           "visibility": "public",
           "returnType": "JsonView",
           "propertyName": "Value",
@@ -396,51 +396,51 @@
       ]
     },
     {
-      "id": "struct:Ext::Json::JsonWriter",
+      "id": "struct:Ext::JsonWriter",
       "kind": "struct",
       "name": "JsonWriter",
-      "symbol": "ExtJsonJsonWriter",
+      "symbol": "ExtJsonWriter",
       "visibility": "public",
       "modifier": "fixed",
       "fields": [
         {
-          "id": "struct:Ext::Json::JsonWriter/field:writeTo",
+          "id": "struct:Ext::JsonWriter/field:writeTo",
           "name": "writeTo",
           "type": "CharWriter"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/field:format",
+          "id": "struct:Ext::JsonWriter/field:format",
           "name": "format",
           "type": "JsonFormat"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/field:stack",
+          "id": "struct:Ext::JsonWriter/field:stack",
           "name": "stack",
-          "type": "JsonWriterFrame[32]",
+          "type": "JsonWriterFrame[260]",
           "fixed": true
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/field:depth",
+          "id": "struct:Ext::JsonWriter/field:depth",
           "name": "depth",
           "type": "nuint"
         }
       ],
       "functions": [
         {
-          "id": "struct:Ext::Json::JsonWriter/function:JsonWriter",
+          "id": "struct:Ext::JsonWriter/function:JsonWriter",
           "name": "JsonWriter",
-          "symbol": "ExtJsonJsonWriter_JsonWriter",
+          "symbol": "ExtJsonWriter_JsonWriter",
           "visibility": "public",
           "modifier": "constructor",
           "returnType": "JsonWriter",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:JsonWriter/parameter:writeTo",
+              "id": "struct:Ext::JsonWriter/function:JsonWriter/parameter:writeTo",
               "name": "writeTo",
               "type": "unscoped CharWriter"
             },
             {
-              "id": "struct:Ext::Json::JsonWriter/function:JsonWriter/parameter:format",
+              "id": "struct:Ext::JsonWriter/function:JsonWriter/parameter:format",
               "name": "format",
               "type": "JsonFormat",
               "defaultValue": "JsonFormat.COMPACT"
@@ -454,9 +454,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeNull",
+          "id": "struct:Ext::JsonWriter/function:writeNull",
           "name": "writeNull",
-          "symbol": "ExtJsonJsonWriter_writeNull",
+          "symbol": "ExtJsonWriter_writeNull",
           "visibility": "public",
           "returnType": "void",
           "metadata": [
@@ -467,16 +467,16 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeInt",
+          "id": "struct:Ext::JsonWriter/function:writeInt",
           "name": "write",
-          "symbol": "ExtJsonJsonWriter_writeInt",
+          "symbol": "ExtJsonWriter_writeInt",
           "visibility": "public",
           "invokerName": "write",
           "callableName": "writeInt",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeInt/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeInt/parameter:value",
               "name": "value",
               "overload": true,
               "type": "int"
@@ -490,16 +490,39 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeBool",
+          "id": "struct:Ext::JsonWriter/function:writeUInt",
           "name": "write",
-          "symbol": "ExtJsonJsonWriter_writeBool",
+          "symbol": "ExtJsonWriter_writeUInt",
+          "visibility": "public",
+          "invokerName": "write",
+          "callableName": "writeUInt",
+          "returnType": "void",
+          "parameters": [
+            {
+              "id": "struct:Ext::JsonWriter/function:writeUInt/parameter:value",
+              "name": "value",
+              "overload": true,
+              "type": "uint"
+            }
+          ],
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Writes an unsigned integer value."
+            }
+          ]
+        },
+        {
+          "id": "struct:Ext::JsonWriter/function:writeBool",
+          "name": "write",
+          "symbol": "ExtJsonWriter_writeBool",
           "visibility": "public",
           "invokerName": "write",
           "callableName": "writeBool",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeBool/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeBool/parameter:value",
               "name": "value",
               "overload": true,
               "type": "bool"
@@ -513,16 +536,16 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeDouble",
+          "id": "struct:Ext::JsonWriter/function:writeDouble",
           "name": "write",
-          "symbol": "ExtJsonJsonWriter_writeDouble",
+          "symbol": "ExtJsonWriter_writeDouble",
           "visibility": "public",
           "invokerName": "write",
           "callableName": "writeDouble",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeDouble/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeDouble/parameter:value",
               "name": "value",
               "overload": true,
               "type": "double"
@@ -536,16 +559,16 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeCharArray",
+          "id": "struct:Ext::JsonWriter/function:writeCharArray",
           "name": "write",
-          "symbol": "ExtJsonJsonWriter_writeCharArray",
+          "symbol": "ExtJsonWriter_writeCharArray",
           "visibility": "public",
           "invokerName": "write",
           "callableName": "writeCharArray",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeCharArray/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeCharArray/parameter:value",
               "name": "value",
               "overload": true,
               "type": "const char[]"
@@ -559,37 +582,14 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeString",
-          "name": "write",
-          "symbol": "ExtJsonJsonWriter_writeString",
-          "visibility": "public",
-          "invokerName": "write",
-          "callableName": "writeString",
-          "returnType": "void",
-          "parameters": [
-            {
-              "id": "struct:Ext::Json::JsonWriter/function:writeString/parameter:value",
-              "name": "value",
-              "overload": true,
-              "type": "string"
-            }
-          ],
-          "metadata": [
-            {
-              "name": "summary",
-              "content": "Writes a string value, escaping it for JSON."
-            }
-          ]
-        },
-        {
-          "id": "struct:Ext::Json::JsonWriter/function:writeEscaped",
+          "id": "struct:Ext::JsonWriter/function:writeEscaped",
           "name": "writeEscaped",
-          "symbol": "ExtJsonJsonWriter_writeEscaped",
+          "symbol": "ExtJsonWriter_writeEscaped",
           "visibility": "public",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeEscaped/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeEscaped/parameter:value",
               "name": "value",
               "type": "const char[]"
             }
@@ -602,9 +602,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeArrayStart",
+          "id": "struct:Ext::JsonWriter/function:writeArrayStart",
           "name": "writeArrayStart",
-          "symbol": "ExtJsonJsonWriter_writeArrayStart",
+          "symbol": "ExtJsonWriter_writeArrayStart",
           "visibility": "public",
           "returnType": "void",
           "metadata": [
@@ -615,9 +615,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeArrayEnd",
+          "id": "struct:Ext::JsonWriter/function:writeArrayEnd",
           "name": "writeArrayEnd",
-          "symbol": "ExtJsonJsonWriter_writeArrayEnd",
+          "symbol": "ExtJsonWriter_writeArrayEnd",
           "visibility": "public",
           "returnType": "void",
           "metadata": [
@@ -628,9 +628,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeObjectStart",
+          "id": "struct:Ext::JsonWriter/function:writeObjectStart",
           "name": "writeObjectStart",
-          "symbol": "ExtJsonJsonWriter_writeObjectStart",
+          "symbol": "ExtJsonWriter_writeObjectStart",
           "visibility": "public",
           "returnType": "void",
           "metadata": [
@@ -641,9 +641,9 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeObjectEnd",
+          "id": "struct:Ext::JsonWriter/function:writeObjectEnd",
           "name": "writeObjectEnd",
-          "symbol": "ExtJsonJsonWriter_writeObjectEnd",
+          "symbol": "ExtJsonWriter_writeObjectEnd",
           "visibility": "public",
           "returnType": "void",
           "metadata": [
@@ -654,14 +654,14 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeName",
+          "id": "struct:Ext::JsonWriter/function:writeName",
           "name": "writeName",
-          "symbol": "ExtJsonJsonWriter_writeName",
+          "symbol": "ExtJsonWriter_writeName",
           "visibility": "public",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeName/parameter:name",
+              "id": "struct:Ext::JsonWriter/function:writeName/parameter:name",
               "name": "name",
               "type": "const char[]"
             }
@@ -674,14 +674,14 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeNameEscaped",
+          "id": "struct:Ext::JsonWriter/function:writeNameEscaped",
           "name": "writeNameEscaped",
-          "symbol": "ExtJsonJsonWriter_writeNameEscaped",
+          "symbol": "ExtJsonWriter_writeNameEscaped",
           "visibility": "public",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeNameEscaped/parameter:name",
+              "id": "struct:Ext::JsonWriter/function:writeNameEscaped/parameter:name",
               "name": "name",
               "type": "const char[]"
             }
@@ -694,22 +694,22 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writePropertySeparator",
+          "id": "struct:Ext::JsonWriter/function:writePropertySeparator",
           "name": "writePropertySeparator",
-          "symbol": "ExtJsonJsonWriter_writePropertySeparator",
+          "symbol": "ExtJsonWriter_writePropertySeparator",
           "returnType": "void"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeJsonView",
+          "id": "struct:Ext::JsonWriter/function:writeJsonView",
           "name": "write",
-          "symbol": "ExtJsonJsonWriter_writeJsonView",
+          "symbol": "ExtJsonWriter_writeJsonView",
           "visibility": "public",
           "invokerName": "write",
           "callableName": "writeJsonView",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeJsonView/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeJsonView/parameter:value",
               "name": "value",
               "overload": true,
               "type": "JsonView"
@@ -723,63 +723,63 @@
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:beforeValue",
+          "id": "struct:Ext::JsonWriter/function:beforeValue",
           "name": "beforeValue",
-          "symbol": "ExtJsonJsonWriter_beforeValue",
+          "symbol": "ExtJsonWriter_beforeValue",
           "returnType": "void"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:afterValue",
+          "id": "struct:Ext::JsonWriter/function:afterValue",
           "name": "afterValue",
-          "symbol": "ExtJsonJsonWriter_afterValue",
+          "symbol": "ExtJsonWriter_afterValue",
           "returnType": "void"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeRaw",
+          "id": "struct:Ext::JsonWriter/function:writeRaw",
           "name": "writeRaw",
-          "symbol": "ExtJsonJsonWriter_writeRaw",
+          "symbol": "ExtJsonWriter_writeRaw",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeRaw/parameter:value",
+              "id": "struct:Ext::JsonWriter/function:writeRaw/parameter:value",
               "name": "value",
               "type": "const char[]"
             }
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:push",
+          "id": "struct:Ext::JsonWriter/function:push",
           "name": "push",
-          "symbol": "ExtJsonJsonWriter_push",
+          "symbol": "ExtJsonWriter_push",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:push/parameter:container",
+              "id": "struct:Ext::JsonWriter/function:push/parameter:container",
               "name": "container",
               "type": "JsonWriterContainer"
             }
           ]
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:isCompact",
+          "id": "struct:Ext::JsonWriter/function:isCompact",
           "name": "isCompact",
-          "symbol": "ExtJsonJsonWriter_isCompact",
+          "symbol": "ExtJsonWriter_isCompact",
           "returnType": "bool"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeNewLine",
+          "id": "struct:Ext::JsonWriter/function:writeNewLine",
           "name": "writeNewLine",
-          "symbol": "ExtJsonJsonWriter_writeNewLine",
+          "symbol": "ExtJsonWriter_writeNewLine",
           "returnType": "void"
         },
         {
-          "id": "struct:Ext::Json::JsonWriter/function:writeIndent",
+          "id": "struct:Ext::JsonWriter/function:writeIndent",
           "name": "writeIndent",
-          "symbol": "ExtJsonJsonWriter_writeIndent",
+          "symbol": "ExtJsonWriter_writeIndent",
           "returnType": "void",
           "parameters": [
             {
-              "id": "struct:Ext::Json::JsonWriter/function:writeIndent/parameter:level",
+              "id": "struct:Ext::JsonWriter/function:writeIndent/parameter:level",
               "name": "level",
               "type": "nuint"
             }
@@ -790,24 +790,79 @@
         {
           "name": "summary",
           "content": "Writes JSON text to a CharWriter with optional compact or pretty formatting."
+        },
+        {
+          "name": "remarks",
+          "content": "The writer supports up to 260 nested containers. Strings and property names written through the escaping overloads encode control characters as valid JSON escapes."
         }
       ]
     },
     {
-      "id": "function:Ext::Json::unescapeJsonString",
+      "id": "function:Ext::initJsonWriter",
+      "kind": "function",
+      "name": "initJsonWriter",
+      "symbol": "Ext_initJsonWriter",
+      "visibility": "public",
+      "returnType": "void",
+      "parameters": [
+        {
+          "id": "function:Ext::initJsonWriter/parameter:writer",
+          "name": "writer",
+          "modifier": "out",
+          "type": "JsonWriter",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "The destination that receives the constructed writer."
+            }
+          ]
+        },
+        {
+          "id": "function:Ext::initJsonWriter/parameter:writeTo",
+          "name": "writeTo",
+          "type": "unscoped CharWriter",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "The destination that receives JSON text."
+            }
+          ]
+        },
+        {
+          "id": "function:Ext::initJsonWriter/parameter:format",
+          "name": "format",
+          "type": "JsonFormat",
+          "defaultValue": "JsonFormat.COMPACT",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "The requested compact or pretty formatting style."
+            }
+          ]
+        }
+      ],
+      "metadata": [
+        {
+          "name": "summary",
+          "content": "Constructs a JSON writer in the supplied destination. A fixed struct cannot be returned by value, and a constructor is not part of a module\u0027s external surface, so other modules use this function (or \u0060new\u0060) to create one."
+        }
+      ]
+    },
+    {
+      "id": "function:Ext::unescapeJsonString",
       "kind": "function",
       "name": "unescapeJsonString",
-      "symbol": "ExtJsonCharArray_unescapeJsonString",
+      "symbol": "ExtCharArray_unescapeJsonString",
       "visibility": "public",
       "returnType": "nuint",
       "parameters": [
         {
-          "id": "function:Ext::Json::unescapeJsonString/parameter:this",
+          "id": "function:Ext::unescapeJsonString/parameter:this",
           "name": "this",
           "type": "const char[]"
         },
         {
-          "id": "function:Ext::Json::unescapeJsonString/parameter:buffer",
+          "id": "function:Ext::unescapeJsonString/parameter:buffer",
           "name": "buffer",
           "modifier": "prep",
           "type": "char[]",

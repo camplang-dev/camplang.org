@@ -48,7 +48,10 @@ generate_metadata "$OUTPUT_ROOT/stdlib/std_api.json" \
 	--nostdlib \
 	--declare STD_FILE \
 	--declare STD_TIMER \
-	--declare STD_PLATFORM_HOOKS
+	--declare STD_PLATFORM_HOOKS \
+	--configure STD_FILE=true \
+	--configure STD_TIMER=true \
+	--configure STD_PLATFORM_HOOKS=false
 
 PACKAGE_ROOT="${CAMP_PACKAGE_ROOT:-$WORKSPACE/pkg.camplang.org}"
 if [ -d "$PACKAGE_ROOT" ]; then

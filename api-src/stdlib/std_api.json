@@ -1,6 +1,6 @@
 {
   "format": "camp.metadata",
-  "version": 1,
+  "version": 2,
   "module": {
     "name": "Std",
     "namespace": "Std"
@@ -11,6 +11,22 @@
     "generated": false
   },
   "declarations": [
+    {
+      "id": "alias:Std::_winapi",
+      "kind": "alias",
+      "name": "_winapi",
+      "symbol": "Std__winapi",
+      "visibility": "public",
+      "target": "_stdcall",
+      "resolvedTarget": "_stdcall",
+      "targetKind": "callspec",
+      "metadata": [
+        {
+          "name": "summary",
+          "content": "Selects the Windows API calling convention."
+        }
+      ]
+    },
     {
       "id": "function:Std::malloc",
       "kind": "function",
@@ -1555,6 +1571,12 @@
       "symbol": "StdACharArray_trim",
       "visibility": "public",
       "returnType": "scoped const achar[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trim/parameter:this",
@@ -1580,6 +1602,12 @@
       "symbol": "StdACharArray_trimStart",
       "visibility": "public",
       "returnType": "scoped const achar[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trimStart/parameter:this",
@@ -1605,6 +1633,12 @@
       "symbol": "StdACharArray_trimEnd",
       "visibility": "public",
       "returnType": "scoped const achar[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trimEnd/parameter:this",
@@ -1757,8 +1791,9 @@
       "id": "function:Std::atomicExchangeNInt",
       "kind": "function",
       "name": "atomicExchange",
-      "symbol": "atomicExchangeNInt",
+      "symbol": "__intrinsic_atomic_exchange",
       "visibility": "public",
+      "require": "HAS_ATOMIC",
       "invokerName": "atomicExchange",
       "callableName": "atomicExchangeNInt",
       "returnType": "nint",
@@ -1766,6 +1801,7 @@
         {
           "id": "function:Std::atomicExchangeNInt/parameter:dest",
           "name": "dest",
+          "require": "HAS_ATOMIC",
           "overload": true,
           "type": "nint*",
           "metadata": [
@@ -1778,6 +1814,7 @@
         {
           "id": "function:Std::atomicExchangeNInt/parameter:value",
           "name": "value",
+          "require": "HAS_ATOMIC",
           "type": "nint",
           "metadata": [
             {
@@ -1790,7 +1827,7 @@
       "metadata": [
         {
           "name": "symbol",
-          "content": "atomicExchangeNInt"
+          "content": "__intrinsic_atomic_exchange"
         },
         {
           "name": "summary",
@@ -1806,8 +1843,9 @@
       "id": "function:Std::atomicExchangeNUInt",
       "kind": "function",
       "name": "atomicExchange",
-      "symbol": "atomicExchangeNUInt",
+      "symbol": "__intrinsic_atomic_exchange",
       "visibility": "public",
+      "require": "HAS_ATOMIC",
       "invokerName": "atomicExchange",
       "callableName": "atomicExchangeNUInt",
       "returnType": "nuint",
@@ -1815,6 +1853,7 @@
         {
           "id": "function:Std::atomicExchangeNUInt/parameter:dest",
           "name": "dest",
+          "require": "HAS_ATOMIC",
           "overload": true,
           "type": "nuint*",
           "metadata": [
@@ -1827,6 +1866,7 @@
         {
           "id": "function:Std::atomicExchangeNUInt/parameter:value",
           "name": "value",
+          "require": "HAS_ATOMIC",
           "type": "nuint",
           "metadata": [
             {
@@ -1839,7 +1879,7 @@
       "metadata": [
         {
           "name": "symbol",
-          "content": "atomicExchangeNUInt"
+          "content": "__intrinsic_atomic_exchange"
         },
         {
           "name": "summary",
@@ -1855,15 +1895,17 @@
       "id": "function:Std::atomicExchangeVoid",
       "kind": "function",
       "name": "atomicExchange",
-      "symbol": "atomicExchangePtr",
+      "symbol": "__intrinsic_atomic_exchange",
       "visibility": "public",
+      "require": "HAS_ATOMIC",
       "invokerName": "atomicExchange",
       "callableName": "atomicExchangeVoid",
-      "returnType": "void*",
+      "returnType": "unscoped(dest) void*",
       "parameters": [
         {
           "id": "function:Std::atomicExchangeVoid/parameter:dest",
           "name": "dest",
+          "require": "HAS_ATOMIC",
           "overload": true,
           "type": "void**",
           "metadata": [
@@ -1876,6 +1918,7 @@
         {
           "id": "function:Std::atomicExchangeVoid/parameter:value",
           "name": "value",
+          "require": "HAS_ATOMIC",
           "type": "void*",
           "metadata": [
             {
@@ -1888,7 +1931,7 @@
       "metadata": [
         {
           "name": "symbol",
-          "content": "atomicExchangePtr"
+          "content": "__intrinsic_atomic_exchange"
         },
         {
           "name": "summary",
@@ -1904,8 +1947,9 @@
       "id": "function:Std::atomicCompareExchangeNInt",
       "kind": "function",
       "name": "atomicCompareExchange",
-      "symbol": "atomicCompareExchangeNInt",
+      "symbol": "__intrinsic_atomic_compare_exchange",
       "visibility": "public",
+      "require": "HAS_ATOMIC",
       "invokerName": "atomicCompareExchange",
       "callableName": "atomicCompareExchangeNInt",
       "returnType": "nint",
@@ -1913,6 +1957,7 @@
         {
           "id": "function:Std::atomicCompareExchangeNInt/parameter:dest",
           "name": "dest",
+          "require": "HAS_ATOMIC",
           "overload": true,
           "type": "nint*",
           "metadata": [
@@ -1925,6 +1970,7 @@
         {
           "id": "function:Std::atomicCompareExchangeNInt/parameter:expected",
           "name": "expected",
+          "require": "HAS_ATOMIC",
           "type": "nint",
           "metadata": [
             {
@@ -1936,6 +1982,7 @@
         {
           "id": "function:Std::atomicCompareExchangeNInt/parameter:value",
           "name": "value",
+          "require": "HAS_ATOMIC",
           "type": "nint",
           "metadata": [
             {
@@ -1948,7 +1995,7 @@
       "metadata": [
         {
           "name": "symbol",
-          "content": "atomicCompareExchangeNInt"
+          "content": "__intrinsic_atomic_compare_exchange"
         },
         {
           "name": "summary",
@@ -1968,8 +2015,9 @@
       "id": "function:Std::atomicCompareExchangeNUInt",
       "kind": "function",
       "name": "atomicCompareExchange",
-      "symbol": "atomicCompareExchangeNUInt",
+      "symbol": "__intrinsic_atomic_compare_exchange",
       "visibility": "public",
+      "require": "HAS_ATOMIC",
       "invokerName": "atomicCompareExchange",
       "callableName": "atomicCompareExchangeNUInt",
       "returnType": "nuint",
@@ -1977,6 +2025,7 @@
         {
           "id": "function:Std::atomicCompareExchangeNUInt/parameter:dest",
           "name": "dest",
+          "require": "HAS_ATOMIC",
           "overload": true,
           "type": "nuint*",
           "metadata": [
@@ -1989,6 +2038,7 @@
         {
           "id": "function:Std::atomicCompareExchangeNUInt/parameter:expected",
           "name": "expected",
+          "require": "HAS_ATOMIC",
           "type": "nuint",
           "metadata": [
             {
@@ -2000,6 +2050,7 @@
         {
           "id": "function:Std::atomicCompareExchangeNUInt/parameter:value",
           "name": "value",
+          "require": "HAS_ATOMIC",
           "type": "nuint",
           "metadata": [
             {
@@ -2012,7 +2063,7 @@
       "metadata": [
         {
           "name": "symbol",
-          "content": "atomicCompareExchangeNUInt"
+          "content": "__intrinsic_atomic_compare_exchange"
         },
         {
           "name": "summary",
@@ -2032,15 +2083,17 @@
       "id": "function:Std::atomicCompareExchangeVoid",
       "kind": "function",
       "name": "atomicCompareExchange",
-      "symbol": "atomicCompareExchangePtr",
+      "symbol": "__intrinsic_atomic_compare_exchange",
       "visibility": "public",
+      "require": "HAS_ATOMIC",
       "invokerName": "atomicCompareExchange",
       "callableName": "atomicCompareExchangeVoid",
-      "returnType": "void*",
+      "returnType": "unscoped(dest) void*",
       "parameters": [
         {
           "id": "function:Std::atomicCompareExchangeVoid/parameter:dest",
           "name": "dest",
+          "require": "HAS_ATOMIC",
           "overload": true,
           "type": "void**",
           "metadata": [
@@ -2053,6 +2106,7 @@
         {
           "id": "function:Std::atomicCompareExchangeVoid/parameter:expected",
           "name": "expected",
+          "require": "HAS_ATOMIC",
           "type": "void*",
           "metadata": [
             {
@@ -2064,6 +2118,7 @@
         {
           "id": "function:Std::atomicCompareExchangeVoid/parameter:value",
           "name": "value",
+          "require": "HAS_ATOMIC",
           "type": "void*",
           "metadata": [
             {
@@ -2076,7 +2131,7 @@
       "metadata": [
         {
           "name": "symbol",
-          "content": "atomicCompareExchangePtr"
+          "content": "__intrinsic_atomic_compare_exchange"
         },
         {
           "name": "summary",
@@ -2109,7 +2164,7 @@
           "metadata": [
             {
               "name": "summary",
-              "content": "Returns a character reader for standard input."
+              "content": "Returns a character reader for standard input.\n\nThe reader borrows the process input stream; the process owns the stream and nothing closes it."
             }
           ]
         },
@@ -2148,7 +2203,7 @@
           "name": "writeFd",
           "symbol": "StdConsole_writeFd",
           "modifier": "static",
-          "returnType": "bool",
+          "returnType": "nuint",
           "parameters": [
             {
               "id": "staticClass:Std::Console/function:writeFd/parameter:context",
@@ -2156,19 +2211,20 @@
               "type": "void*"
             },
             {
-              "id": "staticClass:Std::Console/function:writeFd/parameter:written",
-              "name": "written",
-              "type": "nuint*"
-            },
-            {
               "id": "staticClass:Std::Console/function:writeFd/parameter:buffer",
               "name": "buffer",
-              "type": "char*"
+              "type": "const char*"
             },
             {
-              "id": "staticClass:Std::Console/function:writeFd/parameter:buffer_length",
-              "name": "buffer_length",
+              "id": "staticClass:Std::Console/function:writeFd/parameter:length",
+              "name": "length",
               "type": "nuint"
+            },
+            {
+              "id": "staticClass:Std::Console/function:writeFd/parameter:error",
+              "name": "error",
+              "modifier": "thrown",
+              "type": "IoError"
             }
           ]
         },
@@ -2177,7 +2233,7 @@
           "name": "readFd",
           "symbol": "StdConsole_readFd",
           "modifier": "static",
-          "returnType": "bool",
+          "returnType": "nuint",
           "parameters": [
             {
               "id": "staticClass:Std::Console/function:readFd/parameter:context",
@@ -2185,19 +2241,20 @@
               "type": "void*"
             },
             {
-              "id": "staticClass:Std::Console/function:readFd/parameter:readCount",
-              "name": "readCount",
-              "type": "nuint*"
-            },
-            {
               "id": "staticClass:Std::Console/function:readFd/parameter:buffer",
               "name": "buffer",
               "type": "char*"
             },
             {
-              "id": "staticClass:Std::Console/function:readFd/parameter:buffer_length",
-              "name": "buffer_length",
+              "id": "staticClass:Std::Console/function:readFd/parameter:length",
+              "name": "length",
               "type": "nuint"
+            },
+            {
+              "id": "staticClass:Std::Console/function:readFd/parameter:error",
+              "name": "error",
+              "modifier": "thrown",
+              "type": "IoError"
             }
           ]
         },
@@ -2989,7 +3046,6 @@
           "name": "setCurrentDirectory",
           "symbol": "StdEnv_setCurrentDirectory",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "propertyName": "CurrentDirectory",
@@ -2998,13 +3054,11 @@
             {
               "id": "staticClass:Std::Env/function:setCurrentDirectory/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES",
               "type": "string"
             },
             {
               "id": "staticClass:Std::Env/function:setCurrentDirectory/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3080,7 +3134,6 @@
           "name": "setVariable",
           "symbol": "StdEnv_setVariable",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "propertyName": "Variable",
@@ -3092,19 +3145,16 @@
             {
               "id": "staticClass:Std::Env/function:setVariable/parameter:name",
               "name": "name",
-              "require": "SUPPORTS_FILES",
               "type": "string"
             },
             {
               "id": "staticClass:Std::Env/function:setVariable/parameter:value",
               "name": "value",
-              "require": "SUPPORTS_FILES",
               "type": "string"
             },
             {
               "id": "staticClass:Std::Env/function:setVariable/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3115,20 +3165,17 @@
           "name": "removeVariable",
           "symbol": "StdEnv_removeVariable",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "bool",
           "parameters": [
             {
               "id": "staticClass:Std::Env/function:removeVariable/parameter:name",
               "name": "name",
-              "require": "SUPPORTS_FILES",
               "type": "string"
             },
             {
               "id": "staticClass:Std::Env/function:removeVariable/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3183,7 +3230,6 @@
       "name": "FileAccess",
       "symbol": "StdFileAccess",
       "visibility": "public",
-      "require": "SUPPORTS_FILES",
       "underlyingType": "uint",
       "values": [
         {
@@ -3221,7 +3267,6 @@
       "name": "FileMode",
       "symbol": "StdFileMode",
       "visibility": "public",
-      "require": "SUPPORTS_FILES",
       "underlyingType": "uint",
       "values": [
         {
@@ -3266,7 +3311,6 @@
       "name": "FileOptions",
       "symbol": "StdFileOptions",
       "visibility": "public",
-      "require": "SUPPORTS_FILES",
       "underlyingType": "int",
       "values": [
         {
@@ -3365,7 +3409,6 @@
       "name": "FileHandle",
       "symbol": "StdFileHandle",
       "visibility": "public",
-      "require": "SUPPORTS_FILES",
       "underlyingType": "nint",
       "functions": [
         {
@@ -3373,7 +3416,6 @@
           "name": "close",
           "symbol": "StdFileHandle_close",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "void",
           "metadata": [
             {
@@ -3387,39 +3429,33 @@
           "name": "open",
           "symbol": "StdFileHandle_open",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "FileHandle",
           "parameters": [
             {
               "id": "newtype:Std::FileHandle/function:open/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES",
               "type": "string"
             },
             {
               "id": "newtype:Std::FileHandle/function:open/parameter:access",
               "name": "access",
-              "require": "SUPPORTS_FILES",
               "type": "FileAccess"
             },
             {
               "id": "newtype:Std::FileHandle/function:open/parameter:mode",
               "name": "mode",
-              "require": "SUPPORTS_FILES",
               "type": "FileMode"
             },
             {
               "id": "newtype:Std::FileHandle/function:open/parameter:options",
               "name": "options",
-              "require": "SUPPORTS_FILES",
               "type": "FileOptions",
               "defaultValue": "default"
             },
             {
               "id": "newtype:Std::FileHandle/function:open/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3430,14 +3466,12 @@
           "name": "getLength",
           "symbol": "StdFileHandle_getLength",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "ulong",
           "propertyName": "Length",
           "parameters": [
             {
               "id": "newtype:Std::FileHandle/function:getLength/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3448,14 +3482,12 @@
           "name": "getPosition",
           "symbol": "StdFileHandle_getPosition",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "ulong",
           "propertyName": "Position",
           "parameters": [
             {
               "id": "newtype:Std::FileHandle/function:getPosition/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3466,7 +3498,6 @@
           "name": "setPosition",
           "symbol": "StdFileHandle_setPosition",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "void",
           "propertyName": "Position",
           "propertyValueParam": "value",
@@ -3474,13 +3505,11 @@
             {
               "id": "newtype:Std::FileHandle/function:setPosition/parameter:value",
               "name": "value",
-              "require": "SUPPORTS_FILES",
               "type": "ulong"
             },
             {
               "id": "newtype:Std::FileHandle/function:setPosition/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3491,26 +3520,22 @@
           "name": "read",
           "symbol": "StdFileHandle_read",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "void",
           "parameters": [
             {
               "id": "newtype:Std::FileHandle/function:read/parameter:buffer",
               "name": "buffer",
-              "require": "SUPPORTS_FILES",
               "type": "byte[]"
             },
             {
               "id": "newtype:Std::FileHandle/function:read/parameter:readCount",
               "name": "readCount",
-              "require": "SUPPORTS_FILES",
               "modifier": "out",
               "type": "nuint"
             },
             {
               "id": "newtype:Std::FileHandle/function:read/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3521,19 +3546,16 @@
           "name": "write",
           "symbol": "StdFileHandle_write",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "void",
           "parameters": [
             {
               "id": "newtype:Std::FileHandle/function:write/parameter:buffer",
               "name": "buffer",
-              "require": "SUPPORTS_FILES",
               "type": "const byte[]"
             },
             {
               "id": "newtype:Std::FileHandle/function:write/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3544,36 +3566,84 @@
           "name": "getByteReader",
           "symbol": "StdFileHandle_getByteReader",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "ByteReader",
-          "propertyName": "ByteReader"
+          "propertyName": "ByteReader",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a reader for the file\u0027s bytes.\n\nThe reader borrows this handle. It does not own the file; close the handle separately and do not use the reader afterwards."
+            }
+          ]
         },
         {
           "id": "newtype:Std::FileHandle/function:getCharReader",
           "name": "getCharReader",
           "symbol": "StdFileHandle_getCharReader",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "CharReader",
-          "propertyName": "CharReader"
+          "propertyName": "CharReader",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a reader that fills \u0060char\u0060 buffers with the file\u0027s bytes."
+            }
+          ]
+        },
+        {
+          "id": "newtype:Std::FileHandle/function:getACharReader",
+          "name": "getACharReader",
+          "symbol": "StdFileHandle_getACharReader",
+          "visibility": "public",
+          "returnType": "ACharReader",
+          "propertyName": "ACharReader",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a reader that fills \u0060achar\u0060 buffers with the file\u0027s bytes."
+            }
+          ]
         },
         {
           "id": "newtype:Std::FileHandle/function:getByteWriter",
           "name": "getByteWriter",
           "symbol": "StdFileHandle_getByteWriter",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "ByteWriter",
-          "propertyName": "ByteWriter"
+          "propertyName": "ByteWriter",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a writer for the file\u0027s bytes.\n\nThe writer borrows this handle. It does not own the file; close the handle separately and do not use the writer afterwards."
+            }
+          ]
         },
         {
           "id": "newtype:Std::FileHandle/function:getCharWriter",
           "name": "getCharWriter",
           "symbol": "StdFileHandle_getCharWriter",
           "visibility": "public",
-          "require": "SUPPORTS_FILES",
           "returnType": "CharWriter",
-          "propertyName": "CharWriter"
+          "propertyName": "CharWriter",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a writer that stores \u0060char\u0060 buffers as the file\u0027s bytes."
+            }
+          ]
+        },
+        {
+          "id": "newtype:Std::FileHandle/function:getACharWriter",
+          "name": "getACharWriter",
+          "symbol": "StdFileHandle_getACharWriter",
+          "visibility": "public",
+          "returnType": "ACharWriter",
+          "propertyName": "ACharWriter",
+          "metadata": [
+            {
+              "name": "summary",
+              "content": "Returns a writer that stores \u0060achar\u0060 buffers as the file\u0027s bytes."
+            }
+          ]
         }
       ],
       "metadata": [
@@ -3588,21 +3658,18 @@
       "kind": "staticClass",
       "name": "FileSystem",
       "symbol": "StdFileSystem",
-      "require": "SUPPORTS_FILES",
       "functions": [
         {
           "id": "staticClass:Std::FileSystem/function:createDirectory",
           "name": "createDirectory",
           "symbol": "StdFileSystem_createDirectory",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:createDirectory/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3614,7 +3681,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:createDirectory/parameter:recursive",
               "name": "recursive",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "bool",
               "defaultValue": "false",
               "metadata": [
@@ -3627,7 +3693,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:createDirectory/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3648,14 +3713,12 @@
           "name": "deleteDirectory",
           "symbol": "StdFileSystem_deleteDirectory",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:deleteDirectory/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3667,7 +3730,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:deleteDirectory/parameter:recursive",
               "name": "recursive",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "bool",
               "defaultValue": "false",
               "metadata": [
@@ -3680,7 +3742,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:deleteDirectory/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3701,14 +3762,12 @@
           "name": "deleteFile",
           "symbol": "StdFileSystem_deleteFile",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:deleteFile/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3720,7 +3779,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:deleteFile/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3741,14 +3799,12 @@
           "name": "copyFile",
           "symbol": "StdFileSystem_copyFile",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:copyFile/parameter:source",
               "name": "source",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3760,7 +3816,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:copyFile/parameter:dest",
               "name": "dest",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3772,7 +3827,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:copyFile/parameter:overwrite",
               "name": "overwrite",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "bool",
               "defaultValue": "false",
               "metadata": [
@@ -3785,7 +3839,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:copyFile/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3806,14 +3859,12 @@
           "name": "moveFile",
           "symbol": "StdFileSystem_moveFile",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "void",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:moveFile/parameter:source",
               "name": "source",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3825,7 +3876,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:moveFile/parameter:dest",
               "name": "dest",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3837,7 +3887,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:moveFile/parameter:overwrite",
               "name": "overwrite",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "bool",
               "defaultValue": "false",
               "metadata": [
@@ -3850,7 +3899,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:moveFile/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -3871,14 +3919,12 @@
           "name": "exists",
           "symbol": "StdFileSystem_exists",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "bool",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:exists/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3910,14 +3956,12 @@
           "name": "isDirectory",
           "symbol": "StdFileSystem_isDirectory",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "bool",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:isDirectory/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3929,7 +3973,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:isDirectory/parameter:noFollow",
               "name": "noFollow",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "bool",
               "defaultValue": "false",
               "metadata": [
@@ -3968,7 +4011,6 @@
           "name": "getSize",
           "symbol": "StdFileSystem_getSize",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "ulong",
           "propertyName": "Size",
@@ -3979,7 +4021,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:getSize/parameter:file",
               "name": "file",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -3991,7 +4032,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:getSize/parameter:error",
               "name": "error",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "thrown",
               "type": "IoError"
             }
@@ -4012,14 +4052,12 @@
           "name": "iterateDirectory",
           "symbol": "StdFileSystem_iterateDirectory",
           "visibility": "public",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "modifier": "static",
           "returnType": "iter(string arg1, thrown IoError arg2)",
           "parameters": [
             {
               "id": "staticClass:Std::FileSystem/function:iterateDirectory/parameter:path",
               "name": "path",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "string",
               "metadata": [
                 {
@@ -4031,7 +4069,6 @@
             {
               "id": "staticClass:Std::FileSystem/function:iterateDirectory/parameter:allocator",
               "name": "allocator",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "within",
               "type": "Allocator*",
               "metadata": [
@@ -4057,7 +4094,6 @@
           "id": "staticClass:Std::FileSystem/function:iterateDirectoryCore",
           "name": "iterateDirectoryCore",
           "symbol": "StdFileSystem_iterateDirectoryCore",
-          "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
           "iterator": "class",
           "modifier": "static",
           "returnType": "iter(string arg1, thrown IoError arg2)",
@@ -4065,19 +4101,16 @@
             {
               "id": "staticClass:Std::FileSystem/function:iterateDirectoryCore/parameter:handle",
               "name": "handle",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "nint"
             },
             {
               "id": "staticClass:Std::FileSystem/function:iterateDirectoryCore/parameter:openError",
               "name": "openError",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "type": "IoError"
             },
             {
               "id": "staticClass:Std::FileSystem/function:iterateDirectoryCore/parameter:allocator",
               "name": "allocator",
-              "require": "SUPPORTS_FILES \u0026\u0026 SUPPORTS_FILES",
               "modifier": "within",
               "type": "Allocator*"
             }
@@ -7408,7 +7441,7 @@
       "metadata": [
         {
           "name": "summary",
-          "content": "Returns a writer that appends characters to the list."
+          "content": "Returns a writer that appends characters to the list.\n\nThe writer borrows the list, so the list must outlive it. Every call appends the whole buffer or reports an error."
         },
         {
           "name": "category",
@@ -7697,7 +7730,7 @@
       "type": "nint",
       "static": true,
       "inline": true,
-      "value": -2147483648,
+      "value": -9223372036854775808,
       "metadata": [
         {
           "name": "category",
@@ -7714,7 +7747,7 @@
       "type": "nint",
       "static": true,
       "inline": true,
-      "value": 2147483647,
+      "value": 9223372036854775807,
       "metadata": [
         {
           "name": "category",
@@ -7748,7 +7781,7 @@
       "type": "nuint",
       "static": true,
       "inline": true,
-      "value": 4294967295,
+      "value": 18446744073709551615,
       "metadata": [
         {
           "name": "category",
@@ -9198,6 +9231,15 @@
           "visibility": "public",
           "modifier": "static",
           "returnType": "scoped constof(path) char[]",
+          "returnTypeConstness": [
+            {
+              "path": "element",
+              "mode": "or",
+              "anchors": [
+                0
+              ]
+            }
+          ],
           "parameters": [
             {
               "id": "staticClass:Std::Path/function:fileNameSpan/parameter:path",
@@ -9235,6 +9277,15 @@
           "visibility": "public",
           "modifier": "static",
           "returnType": "scoped constof(path) char[]",
+          "returnTypeConstness": [
+            {
+              "path": "element",
+              "mode": "or",
+              "anchors": [
+                0
+              ]
+            }
+          ],
           "parameters": [
             {
               "id": "staticClass:Std::Path/function:directoryNameSpan/parameter:path",
@@ -9272,6 +9323,15 @@
           "visibility": "public",
           "modifier": "static",
           "returnType": "scoped constof(path) char[]",
+          "returnTypeConstness": [
+            {
+              "path": "element",
+              "mode": "or",
+              "anchors": [
+                0
+              ]
+            }
+          ],
           "parameters": [
             {
               "id": "staticClass:Std::Path/function:extensionSpan/parameter:path",
@@ -9803,16 +9863,26 @@
       "name": "ByteReader",
       "symbol": "StdByteReader",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::ByteReader/parameter:buffer",
           "name": "buffer",
           "type": "byte[]"
+        },
+        {
+          "id": "newtype:Std::ByteReader/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Reads bytes from a borrowed endpoint into the supplied buffer.\n\nA call borrows the buffer for that call only, fills at most \u0060buffer.length\u0060 elements and returns the number read. A nonempty read that returns zero is end of input; it never means that data is merely unavailable. An empty buffer returns zero without reading. When the call reports an error, the returned count is not a result."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9825,16 +9895,26 @@
       "name": "ByteWriter",
       "symbol": "StdByteWriter",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::ByteWriter/parameter:buffer",
           "name": "buffer",
-          "type": "byte[]"
+          "type": "const byte[]"
+        },
+        {
+          "id": "newtype:Std::ByteWriter/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes bytes from the supplied buffer to a borrowed endpoint.\n\nA call borrows the buffer for that call only and returns the number of elements consumed, which may be less than \u0060buffer.length\u0060. A nonempty write makes progress or reports an error. An empty buffer returns zero without writing. Effects of a call that reports an error are not rolled back."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9847,16 +9927,26 @@
       "name": "CharReader",
       "symbol": "StdCharReader",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::CharReader/parameter:buffer",
           "name": "buffer",
           "type": "char[]"
+        },
+        {
+          "id": "newtype:Std::CharReader/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Reads \u0060char\u0060 elements; see \u0060ByteReader\u0060 for the operation contract."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9869,16 +9959,26 @@
       "name": "CharWriter",
       "symbol": "StdCharWriter",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::CharWriter/parameter:buffer",
           "name": "buffer",
-          "type": "char[]"
+          "type": "const char[]"
+        },
+        {
+          "id": "newtype:Std::CharWriter/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes \u0060char\u0060 elements; see \u0060ByteWriter\u0060 for the operation contract."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9891,16 +9991,26 @@
       "name": "WCharReader",
       "symbol": "StdWCharReader",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::WCharReader/parameter:buffer",
           "name": "buffer",
           "type": "wchar[]"
+        },
+        {
+          "id": "newtype:Std::WCharReader/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Reads \u0060wchar\u0060 elements; see \u0060ByteReader\u0060 for the operation contract."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9913,16 +10023,26 @@
       "name": "WCharWriter",
       "symbol": "StdWCharWriter",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::WCharWriter/parameter:buffer",
           "name": "buffer",
-          "type": "wchar[]"
+          "type": "const wchar[]"
+        },
+        {
+          "id": "newtype:Std::WCharWriter/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes \u0060wchar\u0060 elements; see \u0060ByteWriter\u0060 for the operation contract."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9935,16 +10055,26 @@
       "name": "ACharReader",
       "symbol": "StdACharReader",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::ACharReader/parameter:buffer",
           "name": "buffer",
           "type": "achar[]"
+        },
+        {
+          "id": "newtype:Std::ACharReader/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Reads \u0060achar\u0060 elements; see \u0060ByteReader\u0060 for the operation contract."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9957,16 +10087,26 @@
       "name": "ACharWriter",
       "symbol": "StdACharWriter",
       "visibility": "public",
-      "callableType": "iter",
+      "callableType": "delegate",
       "returnType": "nuint",
       "parameters": [
         {
           "id": "newtype:Std::ACharWriter/parameter:buffer",
           "name": "buffer",
-          "type": "achar[]"
+          "type": "const achar[]"
+        },
+        {
+          "id": "newtype:Std::ACharWriter/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes \u0060achar\u0060 elements; see \u0060ByteWriter\u0060 for the operation contract."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -9974,87 +10114,35 @@
       ]
     },
     {
-      "id": "function:Std::getCharReader",
+      "id": "function:Std::writeAll",
       "kind": "function",
-      "name": "getCharReader",
-      "symbol": "StdByteReader_getCharReader",
+      "name": "writeAll",
+      "symbol": "StdByteWriter_writeAll",
       "visibility": "public",
-      "returnType": "CharReader",
-      "propertyName": "CharReader",
+      "returnType": "void",
       "parameters": [
         {
-          "id": "function:Std::getCharReader/parameter:this",
-          "name": "this",
-          "type": "ByteReader"
-        }
-      ],
-      "metadata": [
-        {
-          "name": "category",
-          "content": "I/O"
-        }
-      ]
-    },
-    {
-      "id": "function:Std::getWCharReader",
-      "kind": "function",
-      "name": "getWCharReader",
-      "symbol": "StdByteReader_getWCharReader",
-      "visibility": "public",
-      "returnType": "WCharReader",
-      "propertyName": "WCharReader",
-      "parameters": [
-        {
-          "id": "function:Std::getWCharReader/parameter:this",
-          "name": "this",
-          "type": "ByteReader"
-        }
-      ],
-      "metadata": [
-        {
-          "name": "category",
-          "content": "I/O"
-        }
-      ]
-    },
-    {
-      "id": "function:Std::getACharReader",
-      "kind": "function",
-      "name": "getACharReader",
-      "symbol": "StdByteReader_getACharReader",
-      "visibility": "public",
-      "returnType": "ACharReader",
-      "propertyName": "ACharReader",
-      "parameters": [
-        {
-          "id": "function:Std::getACharReader/parameter:this",
-          "name": "this",
-          "type": "ByteReader"
-        }
-      ],
-      "metadata": [
-        {
-          "name": "category",
-          "content": "I/O"
-        }
-      ]
-    },
-    {
-      "id": "function:Std::getCharWriter",
-      "kind": "function",
-      "name": "getCharWriter",
-      "symbol": "StdByteWriter_getCharWriter",
-      "visibility": "public",
-      "returnType": "CharWriter",
-      "propertyName": "CharWriter",
-      "parameters": [
-        {
-          "id": "function:Std::getCharWriter/parameter:this",
+          "id": "function:Std::writeAll/parameter:this",
           "name": "this",
           "type": "ByteWriter"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:value",
+          "name": "value",
+          "type": "const byte[]"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes every byte of \u0060value\u0060, calling the writer again for the remaining suffix after a partial write.\n\nA call that reports zero progress for a nonempty suffix is an \u0060IO\u0060 error. An error from the writer ends the loop; bytes already written are not rolled back."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -10062,21 +10150,35 @@
       ]
     },
     {
-      "id": "function:Std::getWCharWriter",
+      "id": "function:Std::writeAll",
       "kind": "function",
-      "name": "getWCharWriter",
-      "symbol": "StdByteWriter_getWCharWriter",
+      "name": "writeAll",
+      "symbol": "StdCharWriter_writeAll",
       "visibility": "public",
-      "returnType": "WCharWriter",
-      "propertyName": "WCharWriter",
+      "returnType": "void",
       "parameters": [
         {
-          "id": "function:Std::getWCharWriter/parameter:this",
+          "id": "function:Std::writeAll/parameter:this",
           "name": "this",
-          "type": "ByteWriter"
+          "type": "CharWriter"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:value",
+          "name": "value",
+          "type": "const char[]"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes every \u0060char\u0060 of \u0060value\u0060; see \u0060writeAll\u0060 for \u0060ByteWriter\u0060."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -10084,21 +10186,71 @@
       ]
     },
     {
-      "id": "function:Std::getACharWriter",
+      "id": "function:Std::writeAll",
       "kind": "function",
-      "name": "getACharWriter",
-      "symbol": "StdByteWriter_getACharWriter",
+      "name": "writeAll",
+      "symbol": "StdWCharWriter_writeAll",
       "visibility": "public",
-      "returnType": "ACharWriter",
-      "propertyName": "ACharWriter",
+      "returnType": "void",
       "parameters": [
         {
-          "id": "function:Std::getACharWriter/parameter:this",
+          "id": "function:Std::writeAll/parameter:this",
           "name": "this",
-          "type": "ByteWriter"
+          "type": "WCharWriter"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:value",
+          "name": "value",
+          "type": "const wchar[]"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes every \u0060wchar\u0060 of \u0060value\u0060; see \u0060writeAll\u0060 for \u0060ByteWriter\u0060."
+        },
+        {
+          "name": "category",
+          "content": "I/O"
+        }
+      ]
+    },
+    {
+      "id": "function:Std::writeAll",
+      "kind": "function",
+      "name": "writeAll",
+      "symbol": "StdACharWriter_writeAll",
+      "visibility": "public",
+      "returnType": "void",
+      "parameters": [
+        {
+          "id": "function:Std::writeAll/parameter:this",
+          "name": "this",
+          "type": "ACharWriter"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:value",
+          "name": "value",
+          "type": "const achar[]"
+        },
+        {
+          "id": "function:Std::writeAll/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
+        }
+      ],
+      "metadata": [
+        {
+          "name": "summary",
+          "content": "Writes every \u0060achar\u0060 of \u0060value\u0060; see \u0060writeAll\u0060 for \u0060ByteWriter\u0060."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -11850,6 +12002,43 @@
       ]
     },
     {
+      "id": "function:Std::tryReadChar",
+      "kind": "function",
+      "name": "tryReadChar",
+      "symbol": "StdCharReader_tryReadChar",
+      "visibility": "public",
+      "returnType": "bool",
+      "parameters": [
+        {
+          "id": "function:Std::tryReadChar/parameter:this",
+          "name": "this",
+          "type": "CharReader"
+        },
+        {
+          "id": "function:Std::tryReadChar/parameter:value",
+          "name": "value",
+          "modifier": "out",
+          "type": "char"
+        },
+        {
+          "id": "function:Std::tryReadChar/parameter:error",
+          "name": "error",
+          "modifier": "thrown",
+          "type": "IoError"
+        }
+      ],
+      "metadata": [
+        {
+          "name": "summary",
+          "content": "Reads one \u0060char\u0060 into \u0060value\u0060 and returns \u0060true\u0060, or returns \u0060false\u0060 at end of input.\n\nEnd of input is distinct from a valid NUL character: a NUL read from the stream returns \u0060true\u0060 with \u0060value\u0060 set to \u0060\u0027\\0\u0027\u0060."
+        },
+        {
+          "name": "category",
+          "content": "I/O"
+        }
+      ]
+    },
+    {
       "id": "function:Std::readChar",
       "kind": "function",
       "name": "readChar",
@@ -11870,6 +12059,10 @@
         }
       ],
       "metadata": [
+        {
+          "name": "summary",
+          "content": "Reads one \u0060char\u0060, returning \u0060\u0027\\0\u0027\u0060 at end of input.\n\nUse \u0060tryReadChar\u0060 when a NUL character in the stream must be told apart from the end."
+        },
         {
           "name": "category",
           "content": "I/O"
@@ -12622,6 +12815,12 @@
       "symbol": "StdCharArray_trim",
       "visibility": "public",
       "returnType": "scoped const char[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trim/parameter:this",
@@ -12647,6 +12846,12 @@
       "symbol": "StdCharArray_trimStart",
       "visibility": "public",
       "returnType": "scoped const char[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trimStart/parameter:this",
@@ -12672,6 +12877,12 @@
       "symbol": "StdCharArray_trimEnd",
       "visibility": "public",
       "returnType": "scoped const char[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trimEnd/parameter:this",
@@ -15148,8 +15359,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseDate/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseDate/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "Date",
@@ -15196,8 +15407,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseTimeOfDay/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseTimeOfDay/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "TimeOfDay",
@@ -15244,8 +15455,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseDateTime/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseDateTime/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "DateTime",
@@ -15292,8 +15503,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseOffsetDateTime/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseOffsetDateTime/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "OffsetDateTime",
@@ -15340,8 +15551,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseInstant/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseInstant/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "Instant",
@@ -15388,8 +15599,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseTimeSpan/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseTimeSpan/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "TimeSpan",
@@ -15432,8 +15643,8 @@
           "type": "const char[]"
         },
         {
-          "id": "function:Std::tryParseUtcOffset/parameter:value",
-          "name": "value",
+          "id": "function:Std::tryParseUtcOffset/parameter:result",
+          "name": "result",
           "modifier": "out",
           "overload": true,
           "type": "UtcOffset",
@@ -15470,7 +15681,7 @@
       "name": "TimerHandle",
       "symbol": "StdTimerHandle",
       "visibility": "public",
-      "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+      "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
       "underlyingType": "nint",
       "metadata": [
         {
@@ -15499,13 +15710,13 @@
       "name": "sleep",
       "symbol": "Std_sleep",
       "visibility": "public",
-      "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+      "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
       "returnType": "void",
       "parameters": [
         {
           "id": "function:Std::sleep/parameter:timeoutMs",
           "name": "timeoutMs",
-          "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+          "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
           "type": "nuint",
           "metadata": [
             {
@@ -15532,14 +15743,14 @@
       "name": "sleepAsync",
       "symbol": "Std_sleepAsync",
       "visibility": "public",
-      "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+      "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
       "async": true,
       "returnType": "void",
       "parameters": [
         {
           "id": "function:Std::sleepAsync/parameter:timeoutMs",
           "name": "timeoutMs",
-          "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+          "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
           "type": "nuint",
           "metadata": [
             {
@@ -15551,7 +15762,7 @@
         {
           "id": "function:Std::sleepAsync/parameter:complete",
           "name": "complete",
-          "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+          "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
           "type": "escaped once void()",
           "metadata": [
             {
@@ -15582,13 +15793,13 @@
       "name": "startTimer",
       "symbol": "Std_startTimer",
       "visibility": "public",
-      "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+      "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
       "returnType": "TimerHandle",
       "parameters": [
         {
           "id": "function:Std::startTimer/parameter:intervalMs",
           "name": "intervalMs",
-          "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+          "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
           "type": "nuint",
           "metadata": [
             {
@@ -15600,7 +15811,7 @@
         {
           "id": "function:Std::startTimer/parameter:callback",
           "name": "callback",
-          "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+          "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
           "type": "escaped delegate void(TimerHandle handle)",
           "metadata": [
             {
@@ -15645,13 +15856,13 @@
       "name": "stopTimer",
       "symbol": "Std_stopTimer",
       "visibility": "public",
-      "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+      "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
       "returnType": "void",
       "parameters": [
         {
           "id": "function:Std::stopTimer/parameter:handle",
           "name": "handle",
-          "require": "SUPPORTS_TIMERS \u0026\u0026 (SUBSYSTEM_POSIX || OS_WIN32)",
+          "require": "OS_WINDOWS || SYSABI_DARWIN || SYSABI_GLIBC || SYSABI_MUSL",
           "type": "TimerHandle",
           "metadata": [
             {
@@ -16362,6 +16573,12 @@
       "symbol": "StdWCharArray_trim",
       "visibility": "public",
       "returnType": "scoped const wchar[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trim/parameter:this",
@@ -16387,6 +16604,12 @@
       "symbol": "StdWCharArray_trimStart",
       "visibility": "public",
       "returnType": "scoped const wchar[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trimStart/parameter:this",
@@ -16412,6 +16635,12 @@
       "symbol": "StdWCharArray_trimEnd",
       "visibility": "public",
       "returnType": "scoped const wchar[]",
+      "returnTypeConstness": [
+        {
+          "path": "element",
+          "mode": "const"
+        }
+      ],
       "parameters": [
         {
           "id": "function:Std::trimEnd/parameter:this",

@@ -1,9 +1,9 @@
 {
   "format": "camp.metadata",
-  "version": 1,
+  "version": 2,
   "module": {
-    "name": "Ext::ArgParser",
-    "namespace": "Ext::ArgParser"
+    "name": "Ext",
+    "namespace": "Ext"
   },
   "view": {
     "visibility": "public",
@@ -12,17 +12,17 @@
   },
   "declarations": [
     {
-      "id": "enum:Ext::ArgParser::ArgSyntax",
+      "id": "enum:Ext::ArgSyntax",
       "kind": "enum",
       "name": "ArgSyntax",
-      "symbol": "ExtArgParserArgSyntax",
+      "symbol": "ExtArgSyntax",
       "visibility": "public",
       "underlyingType": "uint",
       "values": [
         {
-          "id": "enum:Ext::ArgParser::ArgSyntax/value:AUTO",
+          "id": "enum:Ext::ArgSyntax/value:AUTO",
           "name": "AUTO",
-          "symbol": "ExtArgParserArgSyntax_AUTO",
+          "symbol": "ExtArgSyntax_AUTO",
           "type": "ArgSyntax",
           "value": 0,
           "metadata": [
@@ -33,9 +33,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgSyntax/value:GNU",
+          "id": "enum:Ext::ArgSyntax/value:GNU",
           "name": "GNU",
-          "symbol": "ExtArgParserArgSyntax_GNU",
+          "symbol": "ExtArgSyntax_GNU",
           "type": "ArgSyntax",
           "value": 1,
           "metadata": [
@@ -46,9 +46,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgSyntax/value:WINDOWS",
+          "id": "enum:Ext::ArgSyntax/value:WINDOWS",
           "name": "WINDOWS",
-          "symbol": "ExtArgParserArgSyntax_WINDOWS",
+          "symbol": "ExtArgSyntax_WINDOWS",
           "type": "ArgSyntax",
           "value": 2,
           "metadata": [
@@ -67,17 +67,17 @@
       ]
     },
     {
-      "id": "enum:Ext::ArgParser::ArgParseStatus",
+      "id": "enum:Ext::ArgParseStatus",
       "kind": "enum",
       "name": "ArgParseStatus",
-      "symbol": "ExtArgParserArgParseStatus",
+      "symbol": "ExtArgParseStatus",
       "visibility": "public",
       "underlyingType": "uint",
       "values": [
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:OK",
+          "id": "enum:Ext::ArgParseStatus/value:OK",
           "name": "OK",
-          "symbol": "ExtArgParserArgParseStatus_OK",
+          "symbol": "ExtArgParseStatus_OK",
           "type": "ArgParseStatus",
           "value": 0,
           "metadata": [
@@ -88,9 +88,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:HELP_REQUESTED",
+          "id": "enum:Ext::ArgParseStatus/value:HELP_REQUESTED",
           "name": "HELP_REQUESTED",
-          "symbol": "ExtArgParserArgParseStatus_HELP_REQUESTED",
+          "symbol": "ExtArgParseStatus_HELP_REQUESTED",
           "type": "ArgParseStatus",
           "value": 1,
           "metadata": [
@@ -101,9 +101,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:UNKNOWN_OPTION",
+          "id": "enum:Ext::ArgParseStatus/value:UNKNOWN_OPTION",
           "name": "UNKNOWN_OPTION",
-          "symbol": "ExtArgParserArgParseStatus_UNKNOWN_OPTION",
+          "symbol": "ExtArgParseStatus_UNKNOWN_OPTION",
           "type": "ArgParseStatus",
           "value": 2,
           "metadata": [
@@ -114,9 +114,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:UNKNOWN_MODE",
+          "id": "enum:Ext::ArgParseStatus/value:UNKNOWN_MODE",
           "name": "UNKNOWN_MODE",
-          "symbol": "ExtArgParserArgParseStatus_UNKNOWN_MODE",
+          "symbol": "ExtArgParseStatus_UNKNOWN_MODE",
           "type": "ArgParseStatus",
           "value": 3,
           "metadata": [
@@ -127,9 +127,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:MISSING_VALUE",
+          "id": "enum:Ext::ArgParseStatus/value:MISSING_VALUE",
           "name": "MISSING_VALUE",
-          "symbol": "ExtArgParserArgParseStatus_MISSING_VALUE",
+          "symbol": "ExtArgParseStatus_MISSING_VALUE",
           "type": "ArgParseStatus",
           "value": 4,
           "metadata": [
@@ -140,9 +140,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:UNEXPECTED_VALUE",
+          "id": "enum:Ext::ArgParseStatus/value:UNEXPECTED_VALUE",
           "name": "UNEXPECTED_VALUE",
-          "symbol": "ExtArgParserArgParseStatus_UNEXPECTED_VALUE",
+          "symbol": "ExtArgParseStatus_UNEXPECTED_VALUE",
           "type": "ArgParseStatus",
           "value": 5,
           "metadata": [
@@ -153,9 +153,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:INVALID_VALUE",
+          "id": "enum:Ext::ArgParseStatus/value:INVALID_VALUE",
           "name": "INVALID_VALUE",
-          "symbol": "ExtArgParserArgParseStatus_INVALID_VALUE",
+          "symbol": "ExtArgParseStatus_INVALID_VALUE",
           "type": "ArgParseStatus",
           "value": 6,
           "metadata": [
@@ -166,9 +166,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:MISSING_REQUIRED_OPTION",
+          "id": "enum:Ext::ArgParseStatus/value:MISSING_REQUIRED_OPTION",
           "name": "MISSING_REQUIRED_OPTION",
-          "symbol": "ExtArgParserArgParseStatus_MISSING_REQUIRED_OPTION",
+          "symbol": "ExtArgParseStatus_MISSING_REQUIRED_OPTION",
           "type": "ArgParseStatus",
           "value": 7,
           "metadata": [
@@ -179,9 +179,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:MISSING_REQUIRED_OPERAND",
+          "id": "enum:Ext::ArgParseStatus/value:MISSING_REQUIRED_OPERAND",
           "name": "MISSING_REQUIRED_OPERAND",
-          "symbol": "ExtArgParserArgParseStatus_MISSING_REQUIRED_OPERAND",
+          "symbol": "ExtArgParseStatus_MISSING_REQUIRED_OPERAND",
           "type": "ArgParseStatus",
           "value": 8,
           "metadata": [
@@ -192,9 +192,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:TOO_MANY_OPERANDS",
+          "id": "enum:Ext::ArgParseStatus/value:TOO_MANY_OPERANDS",
           "name": "TOO_MANY_OPERANDS",
-          "symbol": "ExtArgParserArgParseStatus_TOO_MANY_OPERANDS",
+          "symbol": "ExtArgParseStatus_TOO_MANY_OPERANDS",
           "type": "ArgParseStatus",
           "value": 9,
           "metadata": [
@@ -205,9 +205,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:DUPLICATE_OPTION",
+          "id": "enum:Ext::ArgParseStatus/value:DUPLICATE_OPTION",
           "name": "DUPLICATE_OPTION",
-          "symbol": "ExtArgParserArgParseStatus_DUPLICATE_OPTION",
+          "symbol": "ExtArgParseStatus_DUPLICATE_OPTION",
           "type": "ArgParseStatus",
           "value": 10,
           "metadata": [
@@ -218,9 +218,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:CONFIGURATION_ERROR",
+          "id": "enum:Ext::ArgParseStatus/value:CONFIGURATION_ERROR",
           "name": "CONFIGURATION_ERROR",
-          "symbol": "ExtArgParserArgParseStatus_CONFIGURATION_ERROR",
+          "symbol": "ExtArgParseStatus_CONFIGURATION_ERROR",
           "type": "ArgParseStatus",
           "value": 11,
           "metadata": [
@@ -231,9 +231,9 @@
           ]
         },
         {
-          "id": "enum:Ext::ArgParser::ArgParseStatus/value:CUSTOM_FAILURE",
+          "id": "enum:Ext::ArgParseStatus/value:CUSTOM_FAILURE",
           "name": "CUSTOM_FAILURE",
-          "symbol": "ExtArgParserArgParseStatus_CUSTOM_FAILURE",
+          "symbol": "ExtArgParseStatus_CUSTOM_FAILURE",
           "type": "ArgParseStatus",
           "value": 12,
           "metadata": [
@@ -252,14 +252,14 @@
       ]
     },
     {
-      "id": "struct:Ext::ArgParser::ArgParseConfig",
+      "id": "struct:Ext::ArgParseConfig",
       "kind": "struct",
       "name": "ArgParseConfig",
-      "symbol": "ExtArgParserArgParseConfig",
+      "symbol": "ExtArgParseConfig",
       "visibility": "public",
       "fields": [
         {
-          "id": "struct:Ext::ArgParser::ArgParseConfig/field:programName",
+          "id": "struct:Ext::ArgParseConfig/field:programName",
           "name": "programName",
           "type": "string",
           "metadata": [
@@ -270,7 +270,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgParseConfig/field:description",
+          "id": "struct:Ext::ArgParseConfig/field:description",
           "name": "description",
           "type": "string",
           "metadata": [
@@ -281,7 +281,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgParseConfig/field:syntax",
+          "id": "struct:Ext::ArgParseConfig/field:syntax",
           "name": "syntax",
           "type": "ArgSyntax",
           "metadata": [
@@ -292,7 +292,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgParseConfig/field:disableAutoHelp",
+          "id": "struct:Ext::ArgParseConfig/field:disableAutoHelp",
           "name": "disableAutoHelp",
           "type": "bool",
           "metadata": [
@@ -303,7 +303,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgParseConfig/field:output",
+          "id": "struct:Ext::ArgParseConfig/field:output",
           "name": "output",
           "type": "CharWriter",
           "metadata": [
@@ -314,7 +314,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgParseConfig/field:errorOutput",
+          "id": "struct:Ext::ArgParseConfig/field:errorOutput",
           "name": "errorOutput",
           "type": "CharWriter",
           "metadata": [
@@ -333,14 +333,14 @@
       ]
     },
     {
-      "id": "struct:Ext::ArgParser::ArgOption",
+      "id": "struct:Ext::ArgOption",
       "kind": "struct",
       "name": "ArgOption",
-      "symbol": "ExtArgParserArgOption",
+      "symbol": "ExtArgOption",
       "visibility": "public",
       "fields": [
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:modes",
+          "id": "struct:Ext::ArgOption/field:modes",
           "name": "modes",
           "type": "string[]",
           "metadata": [
@@ -351,7 +351,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:syntax",
+          "id": "struct:Ext::ArgOption/field:syntax",
           "name": "syntax",
           "type": "ArgSyntax",
           "metadata": [
@@ -362,7 +362,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:flag",
+          "id": "struct:Ext::ArgOption/field:flag",
           "name": "flag",
           "type": "escaped string",
           "metadata": [
@@ -373,7 +373,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:longFlag",
+          "id": "struct:Ext::ArgOption/field:longFlag",
           "name": "longFlag",
           "type": "escaped string",
           "metadata": [
@@ -384,7 +384,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:name",
+          "id": "struct:Ext::ArgOption/field:name",
           "name": "name",
           "type": "escaped string",
           "metadata": [
@@ -395,7 +395,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:description",
+          "id": "struct:Ext::ArgOption/field:description",
           "name": "description",
           "type": "escaped string",
           "metadata": [
@@ -406,7 +406,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:required",
+          "id": "struct:Ext::ArgOption/field:required",
           "name": "required",
           "type": "bool",
           "metadata": [
@@ -417,7 +417,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:hidden",
+          "id": "struct:Ext::ArgOption/field:hidden",
           "name": "hidden",
           "type": "bool",
           "metadata": [
@@ -428,7 +428,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:multiple",
+          "id": "struct:Ext::ArgOption/field:multiple",
           "name": "multiple",
           "type": "bool",
           "metadata": [
@@ -439,7 +439,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:noPrefix",
+          "id": "struct:Ext::ArgOption/field:noPrefix",
           "name": "noPrefix",
           "type": "bool",
           "metadata": [
@@ -450,7 +450,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgOption/field:endOfFlags",
+          "id": "struct:Ext::ArgOption/field:endOfFlags",
           "name": "endOfFlags",
           "type": "bool",
           "metadata": [
@@ -469,14 +469,14 @@
       ]
     },
     {
-      "id": "struct:Ext::ArgParser::ArgParseResult",
+      "id": "struct:Ext::ArgParseResult",
       "kind": "struct",
       "name": "ArgParseResult",
-      "symbol": "ExtArgParserArgParseResult",
+      "symbol": "ExtArgParseResult",
       "visibility": "public",
       "fields": [
         {
-          "id": "struct:Ext::ArgParser::ArgParseResult/field:status",
+          "id": "struct:Ext::ArgParseResult/field:status",
           "name": "status",
           "type": "ArgParseStatus",
           "metadata": [
@@ -487,7 +487,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgParseResult/field:exitCode",
+          "id": "struct:Ext::ArgParseResult/field:exitCode",
           "name": "exitCode",
           "type": "int",
           "metadata": [
@@ -506,14 +506,14 @@
       ]
     },
     {
-      "id": "struct:Ext::ArgParser::ArgStep",
+      "id": "struct:Ext::ArgStep",
       "kind": "struct",
       "name": "ArgStep",
-      "symbol": "ExtArgParserArgStep",
+      "symbol": "ExtArgStep",
       "visibility": "public",
       "fields": [
         {
-          "id": "struct:Ext::ArgParser::ArgStep/field:context",
+          "id": "struct:Ext::ArgStep/field:context",
           "name": "context",
           "type": "void*",
           "metadata": [
@@ -524,7 +524,7 @@
           ]
         },
         {
-          "id": "struct:Ext::ArgParser::ArgStep/field:complete",
+          "id": "struct:Ext::ArgStep/field:complete",
           "name": "complete",
           "type": "bool",
           "metadata": [
@@ -543,30 +543,30 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::parseArgs",
+      "id": "function:Ext::parseArgs",
       "kind": "function",
       "name": "parseArgs",
-      "symbol": "ExtArgParser_parseArgs",
+      "symbol": "Ext_parseArgs",
       "visibility": "public",
       "returnType": "ArgParseResult",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::parseArgs/parameter:args",
+          "id": "function:Ext::parseArgs/parameter:args",
           "name": "args",
           "type": "string[]"
         },
         {
-          "id": "function:Ext::ArgParser::parseArgs/parameter:config",
+          "id": "function:Ext::parseArgs/parameter:config",
           "name": "config",
           "type": "const ArgParseConfig*"
         },
         {
-          "id": "function:Ext::ArgParser::parseArgs/parameter:body",
+          "id": "function:Ext::parseArgs/parameter:body",
           "name": "body",
           "type": "delegate void(ArgStep* step)"
         },
         {
-          "id": "function:Ext::ArgParser::parseArgs/parameter:allocator",
+          "id": "function:Ext::parseArgs/parameter:allocator",
           "name": "allocator",
           "modifier": "within",
           "type": "Allocator*"
@@ -580,16 +580,16 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::getComplete",
+      "id": "function:Ext::getComplete",
       "kind": "function",
       "name": "getComplete",
-      "symbol": "ExtArgParserArgStep_getComplete",
+      "symbol": "ExtArgStep_getComplete",
       "visibility": "public",
       "returnType": "bool",
       "propertyName": "Complete",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::getComplete/parameter:this",
+          "id": "function:Ext::getComplete/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         }
@@ -602,27 +602,27 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::matchBool",
+      "id": "function:Ext::matchBool",
       "kind": "function",
       "name": "match",
-      "symbol": "ExtArgParserArgStep_matchBool",
+      "symbol": "ExtArgStep_matchBool",
       "visibility": "public",
       "invokerName": "match",
       "callableName": "matchBool",
       "returnType": "bool",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::matchBool/parameter:this",
+          "id": "function:Ext::matchBool/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::matchBool/parameter:option",
+          "id": "function:Ext::matchBool/parameter:option",
           "name": "option",
           "type": "const ArgOption*"
         },
         {
-          "id": "function:Ext::ArgParser::matchBool/parameter:value",
+          "id": "function:Ext::matchBool/parameter:value",
           "name": "value",
           "modifier": "out",
           "overload": true,
@@ -637,27 +637,27 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::matchCharArray",
+      "id": "function:Ext::matchCharArray",
       "kind": "function",
       "name": "match",
-      "symbol": "ExtArgParserArgStep_matchCharArray",
+      "symbol": "ExtArgStep_matchCharArray",
       "visibility": "public",
       "invokerName": "match",
       "callableName": "matchCharArray",
       "returnType": "bool",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::matchCharArray/parameter:this",
+          "id": "function:Ext::matchCharArray/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::matchCharArray/parameter:option",
+          "id": "function:Ext::matchCharArray/parameter:option",
           "name": "option",
           "type": "const ArgOption*"
         },
         {
-          "id": "function:Ext::ArgParser::matchCharArray/parameter:value",
+          "id": "function:Ext::matchCharArray/parameter:value",
           "name": "value",
           "modifier": "out",
           "overload": true,
@@ -672,27 +672,27 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::matchUInt",
+      "id": "function:Ext::matchUInt",
       "kind": "function",
       "name": "match",
-      "symbol": "ExtArgParserArgStep_matchUInt",
+      "symbol": "ExtArgStep_matchUInt",
       "visibility": "public",
       "invokerName": "match",
       "callableName": "matchUInt",
       "returnType": "bool",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::matchUInt/parameter:this",
+          "id": "function:Ext::matchUInt/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::matchUInt/parameter:option",
+          "id": "function:Ext::matchUInt/parameter:option",
           "name": "option",
           "type": "const ArgOption*"
         },
         {
-          "id": "function:Ext::ArgParser::matchUInt/parameter:value",
+          "id": "function:Ext::matchUInt/parameter:value",
           "name": "value",
           "modifier": "out",
           "overload": true,
@@ -707,27 +707,27 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::matchStringArray",
+      "id": "function:Ext::matchStringArray",
       "kind": "function",
       "name": "match",
-      "symbol": "ExtArgParserArgStep_matchStringArray",
+      "symbol": "ExtArgStep_matchStringArray",
       "visibility": "public",
       "invokerName": "match",
       "callableName": "matchStringArray",
       "returnType": "bool",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::matchStringArray/parameter:this",
+          "id": "function:Ext::matchStringArray/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::matchStringArray/parameter:option",
+          "id": "function:Ext::matchStringArray/parameter:option",
           "name": "option",
           "type": "const ArgOption*"
         },
         {
-          "id": "function:Ext::ArgParser::matchStringArray/parameter:value",
+          "id": "function:Ext::matchStringArray/parameter:value",
           "name": "value",
           "modifier": "out",
           "overload": true,
@@ -742,30 +742,30 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::mode",
+      "id": "function:Ext::mode",
       "kind": "function",
       "name": "mode",
-      "symbol": "ExtArgParserArgStep_mode",
+      "symbol": "ExtArgStep_mode",
       "visibility": "public",
       "returnType": "bool",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::mode/parameter:this",
+          "id": "function:Ext::mode/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::mode/parameter:name",
+          "id": "function:Ext::mode/parameter:name",
           "name": "name",
           "type": "unscoped string"
         },
         {
-          "id": "function:Ext::ArgParser::mode/parameter:description",
+          "id": "function:Ext::mode/parameter:description",
           "name": "description",
           "type": "unscoped string"
         },
         {
-          "id": "function:Ext::ArgParser::mode/parameter:hidden",
+          "id": "function:Ext::mode/parameter:hidden",
           "name": "hidden",
           "type": "bool",
           "defaultValue": "false"
@@ -779,20 +779,20 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::insertArgs",
+      "id": "function:Ext::insertArgs",
       "kind": "function",
       "name": "insertArgs",
-      "symbol": "ExtArgParserArgStep_insertArgs",
+      "symbol": "ExtArgStep_insertArgs",
       "visibility": "public",
       "returnType": "void",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::insertArgs/parameter:this",
+          "id": "function:Ext::insertArgs/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::insertArgs/parameter:args",
+          "id": "function:Ext::insertArgs/parameter:args",
           "name": "args",
           "type": "string[]"
         }
@@ -805,25 +805,25 @@
       ]
     },
     {
-      "id": "function:Ext::ArgParser::fail",
+      "id": "function:Ext::fail",
       "kind": "function",
       "name": "fail",
-      "symbol": "ExtArgParserArgStep_fail",
+      "symbol": "ExtArgStep_fail",
       "visibility": "public",
       "returnType": "void",
       "parameters": [
         {
-          "id": "function:Ext::ArgParser::fail/parameter:this",
+          "id": "function:Ext::fail/parameter:this",
           "name": "this",
           "type": "ArgStep*"
         },
         {
-          "id": "function:Ext::ArgParser::fail/parameter:message",
+          "id": "function:Ext::fail/parameter:message",
           "name": "message",
           "type": "const char[]"
         },
         {
-          "id": "function:Ext::ArgParser::fail/parameter:exitCode",
+          "id": "function:Ext::fail/parameter:exitCode",
           "name": "exitCode",
           "type": "int",
           "defaultValue": "2"
