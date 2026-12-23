@@ -13,8 +13,8 @@ checksum, and installs the Camp tools into your user profile.
 ## macOS and Linux x64
 
 <div class="command-copy">
-	<pre><code>curl -fsSL https://raw.githubusercontent.com/camplang-dev/camp/master/install.sh | sh</code></pre>
-	<button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/camplang-dev/camp/master/install.sh | sh" aria-label="Copy command">
+	<pre><code>curl -fsSL https://raw.githubusercontent.com/camplang-dev/bootstrap/master/install.sh | sh</code></pre>
+	<button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/camplang-dev/bootstrap/master/install.sh | sh" aria-label="Copy command">
 		<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"></rect><path d="M5 15V7a2 2 0 0 1 2-2h8"></path></svg>
 	</button>
 </div>
@@ -26,8 +26,8 @@ after installation. To let it update a recognized shell profile, pass
 ## Windows
 
 <div class="command-copy">
-	<pre><code>irm https://raw.githubusercontent.com/camplang-dev/camp/master/install.ps1 | iex</code></pre>
-	<button type="button" data-copy="irm https://raw.githubusercontent.com/camplang-dev/camp/master/install.ps1 | iex" aria-label="Copy command">
+	<pre><code>irm https://raw.githubusercontent.com/camplang-dev/bootstrap/master/install.ps1 | iex</code></pre>
+	<button type="button" data-copy="irm https://raw.githubusercontent.com/camplang-dev/bootstrap/master/install.ps1 | iex" aria-label="Copy command">
 		<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"></rect><path d="M5 15V7a2 2 0 0 1 2-2h8"></path></svg>
 	</button>
 </div>
@@ -63,7 +63,7 @@ Camp itself does not require .NET when installed from a release archive.
 Manual release archives are available from the compiler repository:
 
 ```text
-https://github.com/camplang-dev/camp/releases
+https://github.com/camplang-dev/bootstrap/releases
 ```
 
 Preview releases include host tool distributions for Windows x64, Windows x86,
@@ -79,8 +79,8 @@ Package manager distribution is planned for a later release.
 Compiler contributors can build Camp from source with the .NET 10 SDK:
 
 ```sh
-git clone https://github.com/camplang-dev/camp.git
-cd camp
+git clone https://github.com/camplang-dev/bootstrap.git
+cd bootstrap
 dotnet build src/camplang.sln
 ```
 

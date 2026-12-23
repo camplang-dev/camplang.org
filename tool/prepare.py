@@ -318,7 +318,7 @@ def rewrite_doc_links(text: str, source: Path) -> str:
             if relative.stem != "index":
                 url += relative.stem + "/"
         else:
-            url = f"https://github.com/camplang-dev/camp/blob/master/docs/{relative.as_posix()}"
+            url = f"https://github.com/camplang-dev/bootstrap/blob/master/docs/{relative.as_posix()}"
         if separator:
             url += "#" + fragment
         return match.group(1) + url + ")"

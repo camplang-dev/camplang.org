@@ -25,7 +25,7 @@ jobs:
       - name: Check out compiler docs
         uses: actions/checkout@v4
         with:
-          repository: camplang-dev/camp
+          repository: camplang-dev/bootstrap
           path: deps/dev
 
       - name: Install Zola
