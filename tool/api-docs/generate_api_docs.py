@@ -1004,7 +1004,7 @@ def read_metadata(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("format") != "camp.metadata":
         raise ValueError(f"{path} is not Camp metadata JSON")
-    if data.get("version") != 1:
+    if data.get("version") not in (1, 2):
         raise ValueError(f"{path} has unsupported metadata version {data.get('version')}")
     return data
 

@@ -36,7 +36,7 @@ from pathlib import Path
 data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 if data.get("format") != "camp.metadata":
     raise SystemExit("metadata output did not use format 'camp.metadata'")
-if data.get("version") != 1:
+if data.get("version") not in (1, 2):
     raise SystemExit(f"unsupported metadata version: {data.get('version')}")
 PY
 	cp "$tmp" "$output"
@@ -45,7 +45,10 @@ PY
 generate_metadata "$OUTPUT_ROOT/stdlib/std_api.json" \
 	"$DEV_ROOT/lib/std/src/"*.camp \
 	--metadata public \
-	--nostdlib
+	--nostdlib \
+	--declare STD_FILE \
+	--declare STD_TIMER \
+	--declare STD_PLATFORM_HOOKS
 
 PACKAGE_ROOT="${CAMP_PACKAGE_ROOT:-$WORKSPACE/pkg.camplang.org}"
 if [ -d "$PACKAGE_ROOT" ]; then
