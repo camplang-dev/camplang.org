@@ -367,6 +367,7 @@ class ApiReference:
         category_functions_all = [fn for fn in functions if self.extension_function_owner(fn) is None]
         category_variables_all = [variable for variable in variables if self.extension_variable_owner_type(variable) is None]
         category_sources = [*types, *enums, *category_variables_all, *category_functions_all]
+        self.write_section(self.output_dir, self.title, weight=self.weight, content=self.category_links(category_sources))
         for index, category in enumerate(self.categories(category_sources), start=1):
             category_root = self.output_dir / category_slug(category)
             category_declarations = [item for item in category_sources if category_name(item) == category]
@@ -422,6 +423,29 @@ class ApiReference:
 
     def categories(self, declarations: list[dict[str, Any]]) -> list[str]:
         return sorted({category_name(item) for item in declarations}, key=lambda value: value.lower())
+
+    def category_links(self, declarations: list[dict[str, Any]]) -> str:
+        body = [
+            '<div class="api-lede">',
+            "<p>The standard library comes with Camp, and every program can use it without a reference. "
+            f"These pages describe the version in Camp {esc(self.campc_version)}.</p>",
+            "</div>",
+            "",
+            '<div class="link-list">',
+        ]
+        for category in self.categories(declarations):
+            names = sorted({display_name(item) for item in declarations if category_name(item) == category}, key=str.lower)
+            examples = ", ".join(names[:4]) + (" and more" if len(names) > 4 else "")
+            body.extend(
+                [
+                    f'    <a href="{attr(self.prefix() + category_slug(category))}/">',
+                    f"        <span>{esc(category)}</span>",
+                    f"        <small>{esc(examples)}</small>",
+                    "    </a>",
+                ]
+            )
+        body.append("</div>")
+        return "\n".join(body)
 
     def category_overview(
         self,
