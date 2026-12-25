@@ -12,7 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 STAGING = ROOT / "tool" / "staging"
-DEV_DOCS = Path(os.environ.get("CAMP_DEV_DOCS", WORKSPACE / "dev" / "docs"))
+DEV_DOCS = Path(os.environ.get("CAMP_DEV_DOCS", WORKSPACE / "fresh" / "docs"))
+# The guide keeps the address it had before it moved to this folder.
+GUIDE = "guide"
+GUIDE_URL = "/docs/language/"
+# Files beside the documentation that are not pages.
+UNPUBLISHED = {"index.md", "AGENTS.md"}
 API_SRC = Path(os.environ.get("CAMP_API_SRC", ROOT / "api-src"))
 
 CAMP_DECLARATION_KEYWORDS = {
@@ -313,12 +318,12 @@ def rewrite_doc_links(text: str, source: Path) -> str:
             relative = resolved.relative_to(DEV_DOCS.resolve())
         except ValueError:
             return match.group(0)
-        if relative.parts[0] in {"language", "compiler"}:
-            url = f"/docs/{relative.parent.as_posix()}/"
+        if relative.parts[0] == GUIDE:
+            url = GUIDE_URL
             if relative.stem != "index":
                 url += relative.stem + "/"
         else:
-            url = f"https://github.com/camplang-dev/bootstrap/blob/master/docs/{relative.as_posix()}"
+            url = f"https://github.com/camplang-dev/fresh/blob/master/docs/{relative.as_posix()}"
         if separator:
             url += "#" + fragment
         return match.group(1) + url + ")"
@@ -334,7 +339,7 @@ def copy_docs(source_dir: Path, destination_dir: Path, section_title: str, secti
         section_content = render_camp_fences(remove_markdown_title(rewrite_doc_links(index_text, index)))
     write_section(destination_dir, section_title, weight=section_weight, content=section_content)
     for source in sorted(source_dir.glob("*.md")):
-        if source.name == "index.md":
+        if source.name in UNPUBLISHED:
             continue
 
         source_front_matter, text = read_source_front_matter(source.read_text(encoding="utf-8"))
@@ -369,19 +374,13 @@ def copy_docs(source_dir: Path, destination_dir: Path, section_title: str, secti
 
 def docs_index_content() -> str:
     return """
-The Camp documentation is split into guides for learning the language, using the
-compiler, and reading generated API references. Start with the language guide if
-you are new to Camp; use the other sections when you need the compiler,
-standard library, or package surface in front of you.
+Start with the language guide if you are new to Camp. The API references list
+what the standard library and the packages offer.
 
 <div class="link-list">
     <a href="/docs/language/01-camp-in-one-page/">
         <span>Language Guide</span>
         <small>Learn Camp as a language for writing clear C-like code, from small programs through declarations, types, allocation, errors, generics, iterators, async, and interop.</small>
-    </a>
-    <a href="/docs/compiler/01-campc-command-line/">
-        <span>Compiler Guide</span>
-        <small>Use campc, build files, packages, targets, metadata, diagnostics, editor tooling, debugging, and standard-library build integration.</small>
     </a>
     <a href="/docs/stdlib/">
         <span>Standard Library API</span>
@@ -389,7 +388,7 @@ standard library, or package surface in front of you.
     </a>
     <a href="/docs/packages/overview/">
         <span>Package APIs</span>
-        <small>Browse generated API references for packages hosted in pkg.camplang.org.</small>
+        <small>Browse generated API references for the packages in the compiler&rsquo;s repository.</small>
     </a>
 </div>
 """
@@ -413,8 +412,7 @@ def generate_api_docs(docs_root: Path) -> bool:
 def write_generated_docs() -> None:
     docs_root = STAGING / "content" / "docs"
     write_section(docs_root, "Docs", content=docs_index_content())
-    copy_docs(DEV_DOCS / "language", docs_root / "language", "Language Guide", section_weight=1)
-    copy_docs(DEV_DOCS / "compiler", docs_root / "compiler", "Compiler Guide", section_weight=2)
+    copy_docs(DEV_DOCS / GUIDE, docs_root / "language", "Language Guide", section_weight=1)
     generate_api_docs(docs_root)
 
 

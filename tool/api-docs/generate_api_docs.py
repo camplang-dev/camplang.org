@@ -199,7 +199,7 @@ def write_package_api_docs(api_src: Path, packages_root: Path, version: str) -> 
     body = [
         "# Package APIs",
         "",
-        "These package API references are generated from packages in `pkg.camplang.org`.",
+        "These package API references are generated from the packages in the [compiler's repository](https://github.com/camplang-dev/fresh/tree/master/projects).",
         "",
         '<div class="link-list">',
     ]

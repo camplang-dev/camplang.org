@@ -22,11 +22,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check out compiler docs
+      - name: Check out the language guide
         uses: actions/checkout@v4
         with:
-          repository: camplang-dev/bootstrap
-          path: deps/dev
+          repository: camplang-dev/fresh
+          path: deps/fresh
 
       - name: Install Zola
         run: |
@@ -39,7 +39,7 @@ jobs:
 
       - name: Build site
         env:
-          CAMP_DEV_DOCS: ${{ github.workspace }}/deps/dev/docs
+          CAMP_DEV_DOCS: ${{ github.workspace }}/deps/fresh/docs
         run: tool/build.sh
 
       - name: Configure GitHub Pages
